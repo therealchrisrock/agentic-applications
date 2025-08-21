@@ -1,0 +1,23 @@
+# Black configuration for the backend
+[tool.black]
+line-length = 88
+target-version = ['py312']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | venv
+  | \.env
+  | build
+  | dist
+  | migrations
+)/
+'''
+preview = true
+enable-unstable-features = true

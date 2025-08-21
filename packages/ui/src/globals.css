@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* 
+  This file provides the base Tailwind imports for Shadcn UI components.
+  The consuming application should define CSS variables and utility classes
+  in their own globals.css file.
+*/

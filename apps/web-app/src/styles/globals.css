@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@config "../../tailwind.config.js";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  
+  /* Register Shadcn colors as Tailwind color utilities */
+  --color-background: oklch(from white l c h);
+  --color-foreground: oklch(from #0f172a l c h);
+  --color-card: oklch(from white l c h);
+  --color-card-foreground: oklch(from #0f172a l c h);
+  --color-popover: oklch(from white l c h);
+  --color-popover-foreground: oklch(from #0f172a l c h);
+  --color-primary: oklch(from #0f172a l c h);
+  --color-primary-foreground: oklch(from #f8fafc l c h);
+  --color-secondary: oklch(from #f1f5f9 l c h);
+  --color-secondary-foreground: oklch(from #0f172a l c h);
+  --color-muted: oklch(from #f1f5f9 l c h);
+  --color-muted-foreground: oklch(from #64748b l c h);
+  --color-accent: oklch(from #f1f5f9 l c h);
+  --color-accent-foreground: oklch(from #0f172a l c h);
+  --color-destructive: oklch(from #ef4444 l c h);
+  --color-destructive-foreground: oklch(from #f8fafc l c h);
+  --color-border: oklch(from #e2e8f0 l c h);
+  --color-input: oklch(from #e2e8f0 l c h);
+  --color-ring: oklch(from #0f172a l c h);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+    --card: var(--color-card);
+    --card-foreground: var(--color-card-foreground);
+    --popover: var(--color-popover);
+    --popover-foreground: var(--color-popover-foreground);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-foreground);
+    --secondary: var(--color-secondary);
+    --secondary-foreground: var(--color-secondary-foreground);
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-muted-foreground);
+    --accent: var(--color-accent);
+    --accent-foreground: var(--color-accent-foreground);
+    --destructive: var(--color-destructive);
+    --destructive-foreground: var(--color-destructive-foreground);
+    --border: var(--color-border);
+    --input: var(--color-input);
+    --ring: var(--color-ring);
+  }
+  
+  .dark {
+    --color-background: #0f172a;
+    --color-foreground: #f8fafc;
+    --color-card: #0f172a;
+    --color-card-foreground: #f8fafc;
+    --color-popover: #0f172a;
+    --color-popover-foreground: #f8fafc;
+    --color-primary: #f8fafc;
+    --color-primary-foreground: #0f172a;
+    --color-secondary: #1e293b;
+    --color-secondary-foreground: #f8fafc;
+    --color-muted: #1e293b;
+    --color-muted-foreground: #94a3b8;
+    --color-accent: #1e293b;
+    --color-accent-foreground: #f8fafc;
+    --color-destructive: #dc2626;
+    --color-destructive-foreground: #f8fafc;
+    --color-border: #1e293b;
+    --color-input: #1e293b;
+    --color-ring: #cbd5e1;
+  }
+  
+  * {
+    border-color: var(--border);
+  }
+  
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}

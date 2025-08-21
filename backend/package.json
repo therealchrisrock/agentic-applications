@@ -1,0 +1,19 @@
+{
+  "name": "@agentic-applications/backend",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Python backend - no build step required'",
+    "dev": "uv run python scripts/dev.py dev",
+    "test": "uv run python scripts/dev.py test",
+    "test:unit": "uv run python scripts/dev.py test-unit",
+    "test:integration": "uv run python scripts/dev.py test-integration",
+    "test:coverage": "uv run python scripts/dev.py test-coverage",
+    "test:watch": "uv run python scripts/dev.py test-watch",
+    "lint": "uv run python scripts/dev.py lint",
+    "format": "uv run python scripts/dev.py format",
+    "format:check": "uv run python scripts/dev.py format-check",
+    "type-check": "uv run mypy src",
+    "install": "uv sync",
+    "install:dev": "uv sync --group dev"
+  }
+}
