@@ -63,6 +63,7 @@ model User {
     accounts      Account[]
     sessions      Session[]
     posts         Post[]
+    profile       UserProfile?
 }
 
 model VerificationToken {
@@ -71,4 +72,99 @@ model VerificationToken {
     expires    DateTime
 
     @@unique([identifier, token])
+}
+
+model UserProfile {
+    id        String   @id @default(cuid())
+    userId    String   @unique
+    user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    
+    // Personal Information
+    fullName        String?
+    email           String?
+    phoneNumber     String?
+    location        String?
+    website         String?
+    linkedin        String?
+    github          String?
+    summary         String?
+    
+    // Profile completion tracking
+    completionPercentage Int @default(0)
+    isCompleted         Boolean @default(false)
+    
+    // Timestamps
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    
+    // Related entities
+    education     Education[]
+    workExperience WorkExperience[]
+    skills        Skill[]
+    certifications Certification[]
+}
+
+model Education {
+    id              String      @id @default(cuid())
+    profileId       String
+    profile         UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+    
+    institution     String
+    degree          String?
+    fieldOfStudy    String?
+    startDate       DateTime?
+    endDate         DateTime?
+    isCurrent       Boolean     @default(false)
+    description     String?
+    gpa             String?
+    
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
+}
+
+model WorkExperience {
+    id              String      @id @default(cuid())
+    profileId       String
+    profile         UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+    
+    company         String
+    position        String
+    location        String?
+    startDate       DateTime?
+    endDate         DateTime?
+    isCurrent       Boolean     @default(false)
+    description     String?
+    achievements    String?     // JSON array of achievement strings
+    
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
+}
+
+model Skill {
+    id          String      @id @default(cuid())
+    profileId   String
+    profile     UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+    
+    name        String
+    category    String      // e.g., "technical", "soft", "language"
+    level       String?     // e.g., "beginner", "intermediate", "advanced", "expert"
+    
+    createdAt   DateTime    @default(now())
+    updatedAt   DateTime    @updatedAt
+}
+
+model Certification {
+    id              String      @id @default(cuid())
+    profileId       String
+    profile         UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+    
+    name            String
+    issuer          String
+    issueDate       DateTime?
+    expirationDate  DateTime?
+    credentialId    String?
+    credentialUrl   String?
+    
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
 }
