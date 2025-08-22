@@ -70,5 +70,19 @@
     ".turbo/",
     "backend/alembic/",
     "*.lock"
-  ]
+  ],
+  "projectStructure": {
+    "type": "monorepo",
+    "packageManager": "pnpm",
+    "workspaceRoot": "/Users/groot/Documents/code/agentic-applications",
+    "packages": {
+      "frontend": "apps/web-app/",
+      "extension": "apps/webext/",
+      "backend": "backend/",
+      "ui": "packages/ui/",
+      "types": "packages/types/",
+      "config": "packages/config/",
+      "webext-bridge": "packages/webext-bridge/"
+    }
+  }
 }
