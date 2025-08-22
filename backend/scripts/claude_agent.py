@@ -405,7 +405,10 @@ last_updated: null
         with open(prompt_file, 'w') as f:
             f.write(prompt)
         
-        if self.config.get('test_mode', False):
+        if self.config.get('diagnostic_mode', False):
+            print(f"🔬 DIAGNOSTIC MODE: Testing Claude execution for {feature_name}...")
+            return self.diagnostic_claude_execution(prompt_file, feature_name)
+        elif self.config.get('test_mode', False):
             print(f"🧪 TEST MODE: Validating setup for {feature_name}...")
             return self.test_claude_setup(prompt_file, feature_name)
         elif self.config.get('auto_execute', False):
@@ -471,11 +474,15 @@ last_updated: null
             else:
                 print(f"⚠️  Knowledge file missing: {file_path}")
         
-        # Test command construction
+        # Test command construction - should match actual execution
         test_cmd = [self.config['claude_code_command'], str(prompt_file)]
         if self.config.get('claude_auto_flags', True):
             permission_mode = self.config.get('claude_permission_mode', 'bypassPermissions')
-            test_cmd.extend(["--permission-mode", permission_mode])
+            test_cmd.extend([
+                "--print",  # Always use print mode for non-interactive execution
+                "--permission-mode", permission_mode,
+                "--model", "sonnet"  # Specify model explicitly
+            ])
         
         print(f"\\n📋 Would execute command:")
         print(f"   {' '.join(test_cmd)}")
@@ -489,6 +496,113 @@ last_updated: null
         print(f"   {' '.join(test_cmd)}")
         
         return True
+    
+    def diagnostic_claude_execution(self, prompt_file: Path, feature_name: str) -> bool:
+        """Diagnostic mode to test different Claude execution approaches"""
+        print("🔬 Running Claude Code diagnostics...")
+        print("=" * 60)
+        
+        # Test 1: Simple version check
+        print("🔍 Test 1: Claude version check")
+        try:
+            result = subprocess.run([self.config['claude_code_command'], '--version'], 
+                                  capture_output=True, text=True, timeout=5)
+            print(f"   ✅ Version check: {result.stdout.strip()}")
+        except Exception as e:
+            print(f"   ❌ Version check failed: {e}")
+            return False
+        
+        # Test 2: Help command
+        print("\n🔍 Test 2: Claude help command")
+        try:
+            result = subprocess.run([self.config['claude_code_command'], '--help'], 
+                                  capture_output=True, text=True, timeout=5)
+            if result.returncode == 0:
+                print("   ✅ Help command successful")
+            else:
+                print(f"   ❌ Help command failed: {result.stderr}")
+        except Exception as e:
+            print(f"   ❌ Help command error: {e}")
+        
+        # Test 3: Different permission modes
+        permission_modes = ['bypassPermissions', 'acceptEdits', 'default', 'plan']
+        
+        for mode in permission_modes:
+            print(f"\n🔍 Test 3.{permission_modes.index(mode) + 1}: Permission mode '{mode}'")
+            
+            cmd = [self.config['claude_code_command'], str(prompt_file), '--print', '--permission-mode', mode, '--model', 'sonnet']
+            
+            original_cwd = os.getcwd()
+            try:
+                os.chdir(self.project_root)
+                print(f"   Command: {' '.join(cmd)}")
+                print(f"   Working directory: {self.project_root}")
+                print("   Starting process with 10 second timeout...")
+                
+                process = subprocess.Popen(
+                    cmd,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                    bufsize=0
+                )
+                
+                # Wait for initial output or timeout
+                import time
+                start_time = time.time()
+                output_seen = False
+                
+                while time.time() - start_time < 10:  # 10 second test
+                    if process.poll() is not None:
+                        # Process finished
+                        stdout, stderr = process.communicate()
+                        print(f"   ✅ Process completed (return code: {process.returncode})")
+                        if stdout.strip():
+                            print(f"   STDOUT: {stdout.strip()[:200]}...")
+                        if stderr.strip():
+                            print(f"   STDERR: {stderr.strip()[:200]}...")
+                        output_seen = True
+                        break
+                    
+                    # Check for any output
+                    try:
+                        line = process.stdout.readline()
+                        if line:
+                            print(f"   OUTPUT: {line.strip()}")
+                            output_seen = True
+                    except:
+                        pass
+                    
+                    time.sleep(0.1)
+                
+                if not output_seen:
+                    print(f"   ⚠️  No output seen in 10 seconds, process might be hanging")
+                    process.kill()
+                    try:
+                        stdout, stderr = process.communicate(timeout=2)
+                        if stderr:
+                            print(f"   After kill - STDERR: {stderr.strip()}")
+                    except:
+                        pass
+                else:
+                    print(f"   ✅ Got output from permission mode '{mode}'")
+                    if process.poll() is None:
+                        process.kill()
+                    # If this mode worked, suggest using it
+                    return True
+                    
+            except Exception as e:
+                print(f"   ❌ Error with mode '{mode}': {e}")
+                if 'process' in locals():
+                    try:
+                        process.kill()
+                    except:
+                        pass
+            finally:
+                os.chdir(original_cwd)
+        
+        print("\n🎯 Diagnostic complete - try different permission modes or check Claude Code setup")
+        return False
     
     def execute_claude_code(self, prompt_file: Path, feature_name: str) -> bool:
         """Execute Claude Code and automatically complete the feature"""
@@ -532,12 +646,10 @@ last_updated: null
                 # Try bypassPermissions for fully automated execution
                 permission_mode = self.config.get('claude_permission_mode', 'bypassPermissions')
                 claude_cmd.extend([
-                    "--permission-mode", permission_mode
+                    "--print",  # Always use print mode for non-interactive execution
+                    "--permission-mode", permission_mode,
+                    "--model", "sonnet"  # Specify model explicitly
                 ])
-                
-                # Add print flag only if we want non-interactive output
-                if self.config.get('claude_print_mode', False):
-                    claude_cmd.append("--print")
             
             # Note: Subagent selection handled via .claude_project configuration
             
@@ -545,10 +657,20 @@ last_updated: null
             print(f"Working directory: {self.project_root}")
             print("💡 Claude Code will use project configuration and any defined subagents")
             
-            # Change to project root before executing Claude
+            # Change to project root before executing Claude and set environment
             original_cwd = os.getcwd()
             print(f"📁 Changing directory from {original_cwd} to {self.project_root}")
             os.chdir(self.project_root)
+            
+            # Set environment variables to guide Claude Code's path resolution
+            original_env = os.environ.copy()
+            os.environ.update({
+                'PWD': str(self.project_root),
+                'CLAUDE_PROJECT_ROOT': str(self.project_root),
+                'CLAUDE_WORKSPACE_ROOT': str(self.project_root),
+                'PROJECT_ROOT': str(self.project_root),
+            })
+            print(f"🔧 Set environment variables to guide Claude Code path resolution")
             
             # Execute Claude Code with real-time output
             print(f"⏳ Executing Claude Code (timeout: {self.config.get('claude_timeout', 600)}s)...")
@@ -575,6 +697,7 @@ last_updated: null
                 
                 output_lines = []
                 error_lines = []
+                path_warnings = []
                 
                 # Use select for non-blocking I/O on Unix systems
                 if hasattr(select, 'select'):
@@ -590,8 +713,14 @@ last_updated: null
                             elif stream == process.stderr:
                                 line = stream.readline()
                                 if line:
-                                    print(f"ERR: {line.strip()}", flush=True)
-                                    error_lines.append(line)
+                                    line_stripped = line.strip()
+                                    # Filter known path warnings vs real errors
+                                    if "Path /Users/" in line_stripped and "was not found" in line_stripped:
+                                        print(f"⚠️  PATH WARNING: {line_stripped}", flush=True)
+                                        path_warnings.append(line)
+                                    else:
+                                        print(f"ERR: {line_stripped}", flush=True)
+                                        error_lines.append(line)
                 else:
                     # Fallback for systems without select
                     while process.poll() is None:
@@ -604,10 +733,19 @@ last_updated: null
                 return_code = process.wait(timeout=self.config.get('claude_timeout', 600))
                 
                 print("=" * 60)
+                
+                # Report on path warnings and actual errors
+                if path_warnings:
+                    print(f"⚠️  {len(path_warnings)} path warnings occurred (these are typically non-blocking)")
+                if error_lines:
+                    print(f"❌ {len(error_lines)} actual errors occurred")
+                    for error in error_lines:
+                        print(f"   ERROR: {error.strip()}")
+                
                 result = type('Result', (), {
                     'returncode': return_code,
                     'stdout': ''.join(output_lines),
-                    'stderr': ''
+                    'stderr': ''.join(error_lines)  # Only include real errors, not path warnings
                 })()
                 
             except subprocess.TimeoutExpired:
@@ -615,9 +753,12 @@ last_updated: null
                 print(f"⏰ Claude Code execution timed out after {self.config.get('claude_timeout', 600)} seconds")
                 return False
             finally:
-                # Always restore original working directory
+                # Always restore original working directory and environment
                 os.chdir(original_cwd)
+                os.environ.clear()
+                os.environ.update(original_env)
                 print(f"📁 Restored working directory to {original_cwd}")
+                print(f"🔧 Restored environment variables")
             
             if result.returncode != 0:
                 print("Claude Code execution failed:")
@@ -1193,6 +1334,8 @@ def main():
     parser.add_argument("--debug", action="store_true", help="🔍 Enable debug mode with verbose output")
     parser.add_argument("--test-mode", action="store_true", help="🧪 Test mode: validate setup without running Claude")
     parser.add_argument("--manual", action="store_true", help="📝 Manual mode: generate prompt but don't auto-execute")
+    parser.add_argument("--diagnostic", action="store_true", help="🔬 Diagnostic mode: test different Claude execution approaches")
+    parser.add_argument("--simple-test", action="store_true", help="🧮 Simple test: use a basic math prompt to test Claude execution")
     
     args = parser.parse_args()
     
@@ -1207,7 +1350,7 @@ def main():
     # Enable debug mode
     if args.debug:
         agent.config['debug_mode'] = True
-        agent.config['claude_timeout'] = 120  # Shorter timeout for debugging
+        agent.config['claude_timeout'] = 300  # 5 minutes for complex feature implementation
         print("🔍 Debug mode enabled with verbose output")
     
     # Enable test mode
@@ -1221,6 +1364,12 @@ def main():
         agent.config['auto_execute'] = False
         print("📝 Manual mode enabled - will generate prompt files only")
     
+    # Enable diagnostic mode
+    if args.diagnostic:
+        agent.config['diagnostic_mode'] = True
+        agent.config['auto_execute'] = True  # Need to trigger execution path
+        print("🔬 Diagnostic mode enabled - will test Claude execution approaches")
+    
     # Enable YOLO mode - ignore all failures
     if args.yolo:
         agent.config['auto_execute'] = True
@@ -1230,7 +1379,22 @@ def main():
         agent.config['ignore_feature_failures'] = True
         print("🎲 YOLO MODE: Ignoring all failures and continuing regardless")
     
-    if args.setup_docs:
+    if args.simple_test:
+        print("🧮 Running simple test with basic math prompt...")
+        # Create simple test prompt
+        simple_prompt = "What is 2 + 2? Please respond with just the number."
+        test_file = agent.project_root / ".claude-simple-test.md"
+        with open(test_file, 'w') as f:
+            f.write(simple_prompt)
+        print(f"Created test prompt: {test_file}")
+        
+        # Execute using the same method as features
+        result = agent.execute_claude_code(test_file, "Simple Math Test")
+        print(f"Simple test result: {'✅ SUCCESS' if result else '❌ FAILED'}")
+        
+        # Clean up
+        test_file.unlink(missing_ok=True)
+    elif args.setup_docs:
         agent.setup_project_documentation()
     elif args.run_all:
         print("🚀 ULTIMATE AFK MODE ACTIVATED")
