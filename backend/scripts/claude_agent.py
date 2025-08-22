@@ -128,10 +128,11 @@ class FeatureImplementationAgent:
                 }
             },
             "knowledge": {
-                "architecture": self.project_root / "docs" / "architecture.md",
-                "database_schema": self.project_root / "docs" / "database-schema.md", 
-                "api_contracts": self.project_root / "docs" / "api-contracts.md",
-                "implementation_plan": self.features_file
+                "architecture": "docs/architecture.md",
+                "database_schema": "docs/database-schema.md", 
+                "api_contracts": "docs/api-contracts.md",
+                "implementation_plan": "docs/implementation-plan.yaml",
+                "feature_guide": "docs/feature-implementation-guide.md"
             }
         }
         
@@ -404,7 +405,10 @@ last_updated: null
         with open(prompt_file, 'w') as f:
             f.write(prompt)
         
-        if self.config.get('auto_execute', False):
+        if self.config.get('test_mode', False):
+            print(f"🧪 TEST MODE: Validating setup for {feature_name}...")
+            return self.test_claude_setup(prompt_file, feature_name)
+        elif self.config.get('auto_execute', False):
             print(f"Auto-executing Claude Code for {feature_name}...")
             return self.execute_claude_code(prompt_file, feature_name)
         else:
@@ -416,13 +420,106 @@ last_updated: null
             
         return True
     
-    def execute_claude_code(self, prompt_file: Path, feature_name: str) -> bool:
-        """Execute Claude Code and automatically complete the step"""
+    def test_claude_setup(self, prompt_file: Path, feature_name: str) -> bool:
+        """Test Claude setup without executing - validates all components"""
+        print("🧪 Validating Claude Code setup...")
+        print("=" * 50)
+        
+        # Check Claude command
         try:
+            result = subprocess.run([self.config['claude_code_command'], '--version'], 
+                                  capture_output=True, text=True, timeout=10)
+            if result.returncode == 0:
+                print(f"✅ Claude command found: {self.config['claude_code_command']}")
+                print(f"   Version info: {result.stdout.strip()}")
+            else:
+                print(f"❌ Claude command failed: {result.stderr}")
+                return False
+        except Exception as e:
+            print(f"❌ Claude command not found: {e}")
+            return False
+        
+        # Check project configuration
+        if self.claude_project_file.exists():
+            print(f"✅ Claude project config exists: {self.claude_project_file}")
+            try:
+                with open(self.claude_project_file) as f:
+                    config = json.load(f)
+                print(f"   Project name: {config.get('name', 'Unknown')}")
+                print(f"   Knowledge files: {len(config.get('knowledge', {}))}")
+                print(f"   Subagents: {len(config.get('subagents', {}))}")
+            except Exception as e:
+                print(f"⚠️  Project config invalid: {e}")
+        else:
+            print(f"❌ Claude project config missing: {self.claude_project_file}")
+        
+        # Check prompt file
+        if prompt_file.exists():
+            size = prompt_file.stat().st_size
+            print(f"✅ Prompt file exists: {prompt_file} ({size} bytes)")
+        else:
+            print(f"❌ Prompt file missing: {prompt_file}")
+            return False
+        
+        # Check knowledge files
+        knowledge_files = ["docs/feature-implementation-guide.md", "docs/architecture.md", 
+                          "docs/database-schema.md", "docs/api-contracts.md"]
+        for file_path in knowledge_files:
+            full_path = self.project_root / file_path
+            if full_path.exists():
+                print(f"✅ Knowledge file exists: {file_path}")
+            else:
+                print(f"⚠️  Knowledge file missing: {file_path}")
+        
+        # Test command construction
+        test_cmd = [self.config['claude_code_command'], str(prompt_file)]
+        if self.config.get('claude_auto_flags', True):
+            permission_mode = self.config.get('claude_permission_mode', 'bypassPermissions')
+            test_cmd.extend(["--permission-mode", permission_mode])
+        
+        print(f"\\n📋 Would execute command:")
+        print(f"   {' '.join(test_cmd)}")
+        print(f"   Working directory: {self.project_root}")
+        print(f"   Current directory: {os.getcwd()}")
+        print(f"   Script will change to project root before execution")
+        
+        print("\\n🎯 Test completed successfully!")
+        print("   To run Claude manually:")
+        print(f"   cd {self.project_root}")
+        print(f"   {' '.join(test_cmd)}")
+        
+        return True
+    
+    def execute_claude_code(self, prompt_file: Path, feature_name: str) -> bool:
+        """Execute Claude Code and automatically complete the feature"""
+        try:
+            # Validate prompt file exists and has content
+            if not prompt_file.exists():
+                print(f"❌ Prompt file not found: {prompt_file}")
+                return False
+            
+            prompt_size = prompt_file.stat().st_size
+            if prompt_size == 0:
+                print(f"❌ Prompt file is empty: {prompt_file}")
+                return False
+            
+            print(f"📝 Prompt file: {prompt_file} ({prompt_size} bytes)")
+            
+            # Show prompt file content in debug mode
+            if self.config.get('debug_mode', False):
+                print("\n📋 Prompt content:")
+                print("-" * 40)
+                with open(prompt_file, 'r') as f:
+                    content = f.read()
+                    # Show first 500 characters
+                    print(content[:500] + ("..." if len(content) > 500 else ""))
+                print("-" * 40)
             # Ensure Claude project config exists
             if not self.claude_project_file.exists():
                 print("Creating Claude project configuration...")
                 self.create_claude_project_config()
+            else:
+                print(f"✅ Using existing Claude project config: {self.claude_project_file}")
             
             # Build Claude Code command with project context
             claude_cmd = [
@@ -432,24 +529,95 @@ last_updated: null
             
             # Add available Claude Code flags
             if self.config.get('claude_auto_flags', True):
+                # Try bypassPermissions for fully automated execution
+                permission_mode = self.config.get('claude_permission_mode', 'bypassPermissions')
                 claude_cmd.extend([
-                    "--print",          # Print response and exit
-                    "--permission-mode", "acceptEdits"  # Auto-accept edits
+                    "--permission-mode", permission_mode
                 ])
+                
+                # Add print flag only if we want non-interactive output
+                if self.config.get('claude_print_mode', False):
+                    claude_cmd.append("--print")
             
             # Note: Subagent selection handled via .claude_project configuration
             
             print(f"Running: {' '.join(claude_cmd)}")
+            print(f"Working directory: {self.project_root}")
             print("💡 Claude Code will use project configuration and any defined subagents")
             
-            # Execute Claude Code
-            result = subprocess.run(
-                claude_cmd,
-                cwd=self.project_root,
-                capture_output=self.config.get('capture_claude_output', True),
-                text=True,
-                timeout=self.config.get('claude_timeout', 600)
-            )
+            # Change to project root before executing Claude
+            original_cwd = os.getcwd()
+            print(f"📁 Changing directory from {original_cwd} to {self.project_root}")
+            os.chdir(self.project_root)
+            
+            # Execute Claude Code with real-time output
+            print(f"⏳ Executing Claude Code (timeout: {self.config.get('claude_timeout', 600)}s)...")
+            print("=" * 60)
+            
+            try:
+                # Use Popen for real-time output streaming with unbuffered output
+                # Note: We already changed to project_root, so cwd should be current directory
+                process = subprocess.Popen(
+                    claude_cmd,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                    bufsize=0,  # Unbuffered
+                    universal_newlines=True
+                )
+                
+                print("🔄 Claude is running... (you should see output below)")
+                print("💡 If no output appears, Claude might be waiting for input or hanging")
+                
+                # Stream output in real-time with both stdout and stderr
+                import select
+                import sys
+                
+                output_lines = []
+                error_lines = []
+                
+                # Use select for non-blocking I/O on Unix systems
+                if hasattr(select, 'select'):
+                    while process.poll() is None:
+                        ready, _, _ = select.select([process.stdout, process.stderr], [], [], 0.1)
+                        
+                        for stream in ready:
+                            if stream == process.stdout:
+                                line = stream.readline()
+                                if line:
+                                    print(f"OUT: {line.strip()}", flush=True)
+                                    output_lines.append(line)
+                            elif stream == process.stderr:
+                                line = stream.readline()
+                                if line:
+                                    print(f"ERR: {line.strip()}", flush=True)
+                                    error_lines.append(line)
+                else:
+                    # Fallback for systems without select
+                    while process.poll() is None:
+                        line = process.stdout.readline()
+                        if line:
+                            print(f"OUT: {line.strip()}", flush=True)
+                            output_lines.append(line)
+                
+                # Wait for process to complete
+                return_code = process.wait(timeout=self.config.get('claude_timeout', 600))
+                
+                print("=" * 60)
+                result = type('Result', (), {
+                    'returncode': return_code,
+                    'stdout': ''.join(output_lines),
+                    'stderr': ''
+                })()
+                
+            except subprocess.TimeoutExpired:
+                process.kill()
+                print(f"⏰ Claude Code execution timed out after {self.config.get('claude_timeout', 600)} seconds")
+                return False
+            finally:
+                # Always restore original working directory
+                os.chdir(original_cwd)
+                print(f"📁 Restored working directory to {original_cwd}")
             
             if result.returncode != 0:
                 print("Claude Code execution failed:")
@@ -1022,6 +1190,9 @@ def main():
     parser.add_argument("--auto", action="store_true", help="Enable auto-execution for current command")
     parser.add_argument("--yolo", action="store_true", help="🎲 YOLO MODE: Ignore all failures and keep going")
     parser.add_argument("--setup-docs", action="store_true", help="📚 Set up project documentation and Claude config")
+    parser.add_argument("--debug", action="store_true", help="🔍 Enable debug mode with verbose output")
+    parser.add_argument("--test-mode", action="store_true", help="🧪 Test mode: validate setup without running Claude")
+    parser.add_argument("--manual", action="store_true", help="📝 Manual mode: generate prompt but don't auto-execute")
     
     args = parser.parse_args()
     
@@ -1032,6 +1203,23 @@ def main():
         agent.config['auto_execute'] = True
         agent.config['auto_continue_features'] = True
         print("🤖 Auto-execution enabled")
+    
+    # Enable debug mode
+    if args.debug:
+        agent.config['debug_mode'] = True
+        agent.config['claude_timeout'] = 120  # Shorter timeout for debugging
+        print("🔍 Debug mode enabled with verbose output")
+    
+    # Enable test mode
+    if args.test_mode:
+        agent.config['test_mode'] = True
+        agent.config['auto_execute'] = False  # Never auto-execute in test mode
+        print("🧪 Test mode enabled - will validate setup without running Claude")
+    
+    # Enable manual mode
+    if args.manual:
+        agent.config['auto_execute'] = False
+        print("📝 Manual mode enabled - will generate prompt files only")
     
     # Enable YOLO mode - ignore all failures
     if args.yolo:

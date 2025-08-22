@@ -50,9 +50,25 @@
     }
   },
   "knowledge": {
-    "architecture": "/Users/groot/Documents/code/agentic-applications/docs/architecture.md",
-    "database_schema": "/Users/groot/Documents/code/agentic-applications/docs/database-schema.md",
-    "api_contracts": "/Users/groot/Documents/code/agentic-applications/docs/api-contracts.md",
-    "implementation_plan": "/Users/groot/Documents/code/agentic-applications/docs/implementation-plan.yaml"
-  }
+    "architecture": "docs/architecture.md",
+    "database_schema": "docs/database-schema.md",
+    "api_contracts": "docs/api-contracts.md",
+    "implementation_plan": "docs/implementation-plan.yaml",
+    "feature_guide": "docs/feature-implementation-guide.md"
+  },
+  "includedDirectories": [
+    "apps/",
+    "packages/",
+    "backend/src/",
+    "backend/tests/",
+    "docs/"
+  ],
+  "excludedDirectories": [
+    "node_modules/",
+    "dist/",
+    ".git/",
+    ".turbo/",
+    "backend/alembic/",
+    "*.lock"
+  ]
 }
