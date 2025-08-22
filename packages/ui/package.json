@@ -2,6 +2,7 @@
   "name": "@agentic-applications/ui",
   "version": "1.0.0",
   "description": "",
+  "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -16,6 +17,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "type-check": "tsc --noEmit"
   },
   "keywords": [],
@@ -35,6 +39,9 @@
     "typescript": "^5.9.2"
   },
   "devDependencies": {
-    "tailwindcss": "^4.1.12"
+    "eslint": "^9.33.0",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4.1.12",
+    "typescript-eslint": "^8.40.0"
   }
 }

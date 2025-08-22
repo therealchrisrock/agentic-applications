@@ -63,17 +63,6 @@ export default async function Home() {
           </div>
 
           {session?.user && <LatestPost />}
-          
-          {/* Test shared UI components */}
-          <div className="mt-8 flex flex-col items-center gap-4">
-            <p className="text-lg text-primary/80">Shared UI Components Test:</p>
-            <div className="flex gap-4 flex-wrap justify-center">
-              <Button>Default Button</Button>
-              <Button variant="secondary">Secondary</Button>
-              <Button variant="outline">Outline</Button>
-              <Button variant="ghost">Ghost</Button>
-            </div>
-          </div>
         </div>
       </main>
     </HydrateClient>
