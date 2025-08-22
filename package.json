@@ -27,6 +27,7 @@
     "typescript-eslint": "^8.40.0"
   },
   "dependencies": {
-    "@agentic-applications/ui": "workspace:*"
+    "@agentic-applications/ui": "workspace:*",
+    "@heroicons/react": "^2.2.0"
   }
 }
