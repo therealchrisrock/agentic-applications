@@ -26,9 +26,11 @@ export default function DashboardPage() {
             <span className="text-xl font-bold text-foreground">ResumeGen</span>
           </div>
           <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="sm" className="text-foreground">
-              Templates
-            </Button>
+            <Link href="/templates">
+              <Button variant="ghost" size="sm" className="text-foreground">
+                Templates
+              </Button>
+            </Link>
             <Button variant="ghost" size="sm" className="text-foreground">
               Job Tracker
             </Button>
@@ -44,7 +46,7 @@ export default function DashboardPage() {
         {/* Welcome Section */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-foreground mb-2">Welcome back, John!</h1>
-          <p className="text-muted-foreground">Here's your resume building progress and job search insights.</p>
+          <p className="text-muted-foreground">Here&apos;s your resume building progress and job search insights.</p>
         </div>
 
         {/* Stats Cards */}

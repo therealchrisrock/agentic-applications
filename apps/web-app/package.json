@@ -123,6 +123,9 @@
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^2.1.8"
   },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "ct3aMetadata": {
     "initVersion": "7.39.3"
   },

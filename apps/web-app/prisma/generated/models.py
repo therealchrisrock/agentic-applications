@@ -60,6 +60,7 @@ class User(Base):
     sessions: Mapped[str] = mapped_column(String, nullable=False)
     posts: Mapped[str] = mapped_column(String, nullable=False)
     profile: Mapped[Optional[str]] = mapped_column(String)
+    generatedResumes: Mapped[str] = mapped_column(String, nullable=False)
 
 class VerificationToken(Base):
     __tablename__ = "verification_token"
@@ -151,3 +152,44 @@ class Certification(Base):
     credentialUrl: Mapped[Optional[str]] = mapped_column(String)
     createdAt: Mapped[datetime] = mapped_column(DateTime, nullable=False)
     updatedAt: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+
+class ResumeTemplate(Base):
+    __tablename__ = "resume_template"
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    name: Mapped[str] = mapped_column(String, nullable=False)
+    description: Mapped[str] = mapped_column(String, nullable=False)
+    category: Mapped[str] = mapped_column(String, nullable=False)
+    blocks: Mapped[str] = mapped_column(String, nullable=False)
+    globalStyles: Mapped[str] = mapped_column(String, nullable=False)
+    isPublic: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    isActive: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    previewImageUrl: Mapped[Optional[str]] = mapped_column(String)
+    usageCount: Mapped[int] = mapped_column(Integer, nullable=False)
+    createdAt: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    updatedAt: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    generatedResumes: Mapped[str] = mapped_column(String, nullable=False)
+
+    __table_args__ = (Index("idx_resumetemplate_category", category),)
+    __table_args__ = (Index("idx_resumetemplate_isPublic, isActive", isPublic, isActive),)
+
+class GeneratedResume(Base):
+    __tablename__ = "generated_resume"
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    userId: Mapped[str] = mapped_column(String, nullable=False)
+    user: Mapped[Optional["User"]] = relationship()
+    templateId: Mapped[str] = mapped_column(String, nullable=False)
+    template: Mapped[Optional["ResumeTemplate"]] = relationship()
+    title: Mapped[str] = mapped_column(String, nullable=False)
+    content: Mapped[str] = mapped_column(String, nullable=False)
+    metadata: Mapped[Optional[str]] = mapped_column(String)
+    isActive: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    lastExportedAt: Mapped[Optional[datetime]] = mapped_column(DateTime)
+    exportCount: Mapped[int] = mapped_column(Integer, nullable=False)
+    createdAt: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    updatedAt: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+
+    __table_args__ = (Index("idx_generatedresume_userId", userId),)
+    __table_args__ = (Index("idx_generatedresume_templateId", templateId),)

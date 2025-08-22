@@ -84,6 +84,7 @@ class UserBase(BaseModel):
     sessions: List[str]
     posts: List[str]
     profile: Optional[str] = None
+    generatedResumes: List[str]
 
 
 class UserCreate(UserBase):
@@ -251,6 +252,65 @@ class CertificationCreate(CertificationBase):
 
 
 class CertificationResponse(CertificationBase):
+    """Schema for API responses."""
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    createdAt: datetime
+    updatedAt: datetime
+
+class ResumeTemplateBase(BaseModel):
+    """Base schema with common fields."""
+    None
+    name: str
+    description: str
+    category: str
+    blocks: str
+    globalStyles: str
+    isPublic: bool
+    isActive: bool
+    previewImageUrl: Optional[str] = None
+    usageCount: int
+    None
+    None
+    generatedResumes: List[str]
+
+
+class ResumeTemplateCreate(ResumeTemplateBase):
+    """Schema for creating new records."""
+    pass
+
+
+class ResumeTemplateResponse(ResumeTemplateBase):
+    """Schema for API responses."""
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    createdAt: datetime
+    updatedAt: datetime
+
+class GeneratedResumeBase(BaseModel):
+    """Base schema with common fields."""
+    None
+    userId: str
+    templateId: str
+    title: str
+    content: str
+    metadata: Optional[str] = None
+    isActive: bool
+    version: int
+    lastExportedAt: Optional[datetime] = None
+    exportCount: int
+    None
+    None
+
+
+class GeneratedResumeCreate(GeneratedResumeBase):
+    """Schema for creating new records."""
+    pass
+
+
+class GeneratedResumeResponse(GeneratedResumeBase):
     """Schema for API responses."""
     model_config = ConfigDict(from_attributes=True)
 

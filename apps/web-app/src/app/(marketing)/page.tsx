@@ -12,10 +12,38 @@ export default async function Home() {
     void api.profile.get.prefetch();
   }
 
+
   return (
     <HydrateClient>
-      <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#2e026d] to-[#15162c] text-white">
-        <div className="container flex flex-col items-center justify-center gap-12 px-4 py-16">
+      <main className="flex min-h-screen flex-col bg-gradient-to-b from-[#2e026d] to-[#15162c] text-white">
+        {/* Navigation Header */}
+        <nav className="w-full p-6">
+          <div className="container mx-auto flex justify-between items-center">
+            <div className="text-xl font-bold">
+              Resume <span className="text-[hsl(280,100%,70%)]">Builder</span>
+            </div>
+            <div className="hidden md:flex gap-6">
+              <Link href="/about" className="text-white/80 hover:text-white transition-colors">
+                About
+              </Link>
+              <Link href="/pricing" className="text-white/80 hover:text-white transition-colors">
+                Pricing
+              </Link>
+              {session ? (
+                <Link href="/dashboard?app=true" className="text-[hsl(280,100%,70%)] hover:text-[hsl(280,100%,60%)] transition-colors">
+                  Go to App
+                </Link>
+              ) : (
+                <Link href="/api/auth/signin" className="text-[hsl(280,100%,70%)] hover:text-[hsl(280,100%,60%)] transition-colors">
+                  Sign In
+                </Link>
+              )}
+            </div>
+          </div>
+        </nav>
+
+        <div className="flex-1 flex flex-col items-center justify-center">
+          <div className="container flex flex-col items-center justify-center gap-12 px-4 py-16">
           <h1 className="text-5xl font-extrabold tracking-tight sm:text-[5rem]">
             Resume <span className="text-[hsl(280,100%,70%)]">Builder</span>
           </h1>
@@ -70,13 +98,13 @@ export default async function Home() {
                 </p>
                 
                 <div className="flex gap-4">
-                  <Link href="/dashboard">
+                  <Link href="/dashboard?app=true">
                     <Button className="bg-[hsl(280,100%,70%)] hover:bg-[hsl(280,100%,60%)] text-white">
                       <UserCircleIcon className="w-5 h-5 mr-2" />
                       Go to Dashboard
                     </Button>
                   </Link>
-                  <Link href="/templates">
+                  <Link href="/templates?app=true">
                     <Button variant="outline" className="border-white/20 text-white hover:bg-white/10">
                       <DocumentTextIcon className="w-5 h-5 mr-2" />
                       Browse Templates

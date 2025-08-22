@@ -64,6 +64,7 @@ model User {
     sessions      Session[]
     posts         Post[]
     profile       UserProfile?
+    generatedResumes GeneratedResume[]
 }
 
 model VerificationToken {
@@ -167,4 +168,62 @@ model Certification {
     
     createdAt       DateTime    @default(now())
     updatedAt       DateTime    @updatedAt
+}
+
+model ResumeTemplate {
+    id              String      @id @default(cuid())
+    name            String
+    description     String
+    category        String      // 'tech', 'creative', 'business', 'academic'
+    
+    // Template structure and styling
+    blocks          String      // JSON array of Block objects
+    globalStyles    String      // JSON object with global styling options
+    
+    // Template metadata
+    isPublic        Boolean     @default(true)
+    isActive        Boolean     @default(true)
+    previewImageUrl String?
+    
+    // Usage tracking
+    usageCount      Int         @default(0)
+    
+    // Timestamps
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
+    
+    // Relations
+    generatedResumes GeneratedResume[]
+    
+    @@index([category])
+    @@index([isPublic, isActive])
+}
+
+model GeneratedResume {
+    id              String      @id @default(cuid())
+    userId          String
+    user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+    
+    templateId      String
+    template        ResumeTemplate @relation(fields: [templateId], references: [id])
+    
+    // Resume content and metadata
+    title           String
+    content         String      // JSON object with filled template blocks
+    metadata        String?     // JSON object with generation metadata (job description, personalization settings)
+    
+    // Status and versioning
+    isActive        Boolean     @default(true)
+    version         Int         @default(1)
+    
+    // Export tracking
+    lastExportedAt  DateTime?
+    exportCount     Int         @default(0)
+    
+    // Timestamps
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
+    
+    @@index([userId])
+    @@index([templateId])
 }
