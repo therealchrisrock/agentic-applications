@@ -245,6 +245,23 @@ browser.runtime.onConnect.addListener((incomingPort) => {
     connArgs.endpointName,
   )
 
+  // Handle tab ID assignment for sidepanel endpoints
+  if (['sidepanel', 'popup', 'options', 'devtools'].includes(parseEndpoint(connArgs.endpointName).context)) {
+    browser.tabs.query({ active: true, currentWindow: true }).then(tabs => {
+      if (tabs[0]) {
+        const activeTabId = tabs[0].id
+        // Update the endpoint name with the active tab ID for sidepanel
+        if (parseEndpoint(connArgs.endpointName).context === 'sidepanel' &&
+            parseEndpoint(connArgs.endpointName).tabId == null) {
+          connArgs.endpointName = formatEndpoint({
+            context: 'sidepanel',
+            tabId: activeTabId,
+          })
+        }
+      }
+    })
+  }
+
   connMap.set(connArgs.endpointName, {
     fingerprint: connArgs.fingerprint,
     port: incomingPort,
