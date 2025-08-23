@@ -1,6 +1,6 @@
 # Agent CV - Web Application
 
-The main web application for Agent CV's AI-powered career acceleration platform. Built with Next.js 15, T3 Stack, and modern React patterns, providing intelligent job matching, automated CV optimization, career analytics, and personal microsite management.
+The main web application for Agent CV's AI-powered career acceleration platform. Built with Next.js 15, T3 Stack, and modern React patterns, providing intelligent job matching, automated CV optimization with OCR processing, career analytics, and personal microsite management.
 
 ## 🎯 Features
 
@@ -9,6 +9,7 @@ The main web application for Agent CV's AI-powered career acceleration platform.
 - **AI CV Builder**: Intelligent resume generation tailored for each job application
 - **Template Gallery**: Professional CV templates across industries with live previews
 - **Job Matching**: AI-powered job fit scoring and skill gap analysis
+- **OCR Resume Processing**: Automatic profile population from uploaded PDF resumes
 
 ### 👤 **Profile Management**
 - **Comprehensive Profile Setup**: Education, work experience, skills, and certifications
@@ -30,11 +31,12 @@ The main web application for Agent CV's AI-powered career acceleration platform.
 
 ### Tech Stack
 - **Next.js 15** - App Router with React Server Components
+- **React 19** - Latest React with concurrent features
 - **T3 Stack** - Type-safe full-stack development
 - **tRPC** - End-to-end typesafe APIs
 - **Prisma** - Type-safe database ORM with migrations
 - **NextAuth.js** - Authentication and session management
-- **Tailwind CSS** - Utility-first styling with shadcn/ui components
+- **Tailwind CSS 4** - Utility-first styling with shadcn/ui components
 - **TypeScript** - Full type safety across the application
 
 ### Application Structure
@@ -207,6 +209,10 @@ The web app uses **Prisma** as the single source of truth for database schema:
 - **ResumeTemplate** - CV templates with metadata
 - **UserResume** - User-generated resumes
 - **JobApplication** - Job application tracking
+- **Education** - Education entries with institutions and dates
+- **WorkExperience** - Work history with companies and positions
+- **Skill** - Skills with categories and proficiency levels
+- **Certification** - Professional certifications and credentials
 
 ## 📁 File Storage
 

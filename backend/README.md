@@ -49,7 +49,7 @@ SECRET_KEY=your-super-secret-key-here-use-openssl-rand-hex-32
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 
-# AI Services (Claude is the default provider)
+# AI Services (Anthropic Claude is the default provider)
 LLM_PROVIDER=anthropic
 ANTHROPIC_API_KEY=your-anthropic-api-key-here
 OPENAI_API_KEY=sk-your-openai-api-key-here  # Optional, only needed if using OpenAI
@@ -220,7 +220,7 @@ uv sync --group dev                                 # Include dev dependencies
 
 ## 🧪 Testing
 
-The project includes comprehensive testing with **133 test cases** covering:
+The project includes comprehensive testing with **312+ test cases** covering:
 
 - **Unit Tests**: Domain logic, value objects, entities, services
 - **Integration Tests**: API endpoints, database operations, external services
@@ -276,12 +276,15 @@ uv run alembic history
 
 The backend integrates with several AI services for intelligent resume features:
 
-- **OpenAI GPT Models**: CV content generation and optimization
+- **Anthropic Claude**: Primary AI provider for CV content generation and analysis
+- **OpenAI GPT Models**: Alternative AI provider for CV optimization
 - **LangChain**: AI workflow orchestration and prompt management
+- **OCR Processing**: Resume text extraction and structured data parsing
 - **Custom AI Agents**: Job matching, skills analysis, and career recommendations
 
 ### Required API Keys
-- `OPENAI_API_KEY`: OpenAI API access for GPT models
+- `ANTHROPIC_API_KEY`: Anthropic Claude API access (recommended)
+- `OPENAI_API_KEY`: OpenAI API access for GPT models (optional)
 - `LANGCHAIN_API_KEY`: LangChain tracing and monitoring (optional)
 
 ## 📚 API Documentation
@@ -299,6 +302,8 @@ When the server is running, comprehensive API documentation is available:
 ### API Structure
 - `GET /health` - Health check endpoint
 - `POST /api/v1/auth/` - Authentication endpoints
+- `GET|POST /api/v1/profiles/` - User profile management
+- `POST /api/v1/profiles/ocr/` - OCR resume processing endpoints
 - `GET|POST /api/v1/resumes/` - CV management
 - `GET|POST /api/v1/jobs/` - Job application management
 - `POST /api/v1/ai/` - AI-powered services (generation, analysis, personalization)
@@ -312,7 +317,9 @@ All configuration is handled through environment variables defined in `src/confi
 |----------|----------|---------|-------------|
 | `DATABASE_URL` | ✅ | - | PostgreSQL connection string |
 | `SECRET_KEY` | ✅ | - | JWT signing secret (use secure random key) |
-| `OPENAI_API_KEY` | ⚠️ | None | OpenAI API key for AI features |
+| `LLM_PROVIDER` | ✅ | "anthropic" | AI provider (anthropic or openai) |
+| `ANTHROPIC_API_KEY` | ⚠️ | None | Anthropic Claude API key for AI features |
+| `OPENAI_API_KEY` | ❌ | None | OpenAI API key (optional, for alternative AI provider) |
 | `DEBUG` | ❌ | false | Enable debug mode and verbose logging |
 | `CORS_ORIGINS` | ❌ | "*" | Allowed CORS origins (comma-separated) |
 | `DATABASE_ECHO` | ❌ | false | Enable SQLAlchemy query logging |

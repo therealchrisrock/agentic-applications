@@ -1,6 +1,6 @@
 # Agent CV
 
-The complete AI-powered career acceleration platform that transforms job searching with intelligent automation. Features real-time job analysis, automated CV optimization, personal microsites with custom subdomains, and career success analytics across a Next.js web app, browser extension, and FastAPI backend with Domain-Driven Design (DDD).
+The complete AI-powered career acceleration platform that transforms job searching with intelligent automation. Features real-time job analysis, automated CV optimization, OCR resume processing, personal microsites with custom subdomains, and career success analytics across a Next.js web app, browser extension, and FastAPI backend with Domain-Driven Design (DDD).
 
 ## Architecture
 
@@ -22,6 +22,7 @@ This is a monorepo containing:
 - AI tailors CVs for each specific role
 - ATS score optimization and keyword matching
 - Professional templates across industries
+- OCR resume processing for automatic profile population
 
 ### 📈 **Career Intelligence Dashboard**
 - Application tracking and success rate monitoring
@@ -41,9 +42,10 @@ This is a monorepo containing:
 
 ### 🔧 **Technical Excellence**
 - Next.js 15 with T3 Stack architecture
-- FastAPI backend with Domain-Driven Design
-- Comprehensive testing with Vitest and Playwright
-- Modern UI with shadcn/ui components
+- FastAPI backend with Domain-Driven Design (DDD/CQRS)
+- Comprehensive testing with 312+ test cases (Vitest and Playwright)
+- Modern UI with shadcn/ui components and React 19
+- AI integration with Anthropic Claude and LangChain
 
 ## Prerequisites
 
@@ -57,7 +59,7 @@ This is a monorepo containing:
 
 ```bash
 git clone <repository-url>
-cd agent-cv
+cd agentic-applications
 
 # Install all dependencies
 pnpm install
@@ -90,7 +92,9 @@ BACKEND_URL="http://localhost:8000"
 ```env
 DATABASE_URL="sqlite:///./backend/test.db"
 SECRET_KEY="your-secret-key-here"
-OPENAI_API_KEY="your-openai-api-key"
+LLM_PROVIDER="anthropic"
+ANTHROPIC_API_KEY="your-anthropic-api-key"
+OPENAI_API_KEY="your-openai-api-key"  # Optional, only if using OpenAI
 DEBUG=true
 CORS_ORIGINS="http://localhost:3000"
 ```
@@ -127,23 +131,24 @@ Access the applications:
 ### Project Structure
 
 ```text
-agent-cv/
+agentic-applications/
 ├── apps/
 │   ├── web-app/           # Next.js web application
 │   │   ├── src/app/       # App router pages
 │   │   ├── src/server/    # tRPC API routes
 │   │   └── prisma/        # Database schema and migrations
 │   └── webext/            # Browser extension
-│       ├── entrypoints/   # Extension entry points
+│       ├── entrypoints/   # Extension entry points (sidepanel, background, content)
 │       └── components/    # React components
 ├── backend/               # FastAPI backend
 │   ├── src/
-│   │   ├── api/          # API endpoints
-│   │   ├── domains/      # Domain logic (DDD)
+│   │   ├── api/          # API endpoints (OCR, profiles, resumes)
+│   │   ├── domains/      # Domain logic (DDD/CQRS)
 │   │   └── shared/       # Shared infrastructure
-│   └── tests/            # Backend tests
+│   └── tests/            # Backend tests (312+ test cases)
 ├── packages/             # Shared packages
-│   └── ui/              # Shared UI components
+│   ├── ui/              # Shared UI components
+│   └── webext-bridge/   # Enhanced extension messaging
 └── scripts/             # Build and utility scripts
 ```
 
@@ -172,7 +177,7 @@ pnpm db:seed      # Seed database
 ```bash
 cd backend
 uv run python src/api/main.py    # Start FastAPI server
-uv run python -m pytest          # Run tests
+uv run python -m pytest          # Run tests (312+ test cases)
 uv run black src/                 # Format code
 uv run mypy src/                  # Type checking
 ```
@@ -247,8 +252,10 @@ docker run -p 8000:8000 agent-cv-backend
 
 ```bash
 cd apps/webext
-pnpm build
-pnpm zip  # Creates distributable zip file
+pnpm build                # Build for Chrome
+pnpm build:firefox        # Build for Firefox
+pnpm zip                  # Creates Chrome distributable zip
+pnpm zip:firefox          # Creates Firefox distributable zip
 ```
 
 ## API Documentation
