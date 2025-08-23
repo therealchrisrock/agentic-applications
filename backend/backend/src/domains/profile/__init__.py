@@ -1,0 +1,1 @@
+"""Profile domain module for comprehensive user profile management."""

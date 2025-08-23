@@ -9,7 +9,7 @@ router = APIRouter()
 
 @router.get("/")
 async def list_resumes(
-    user_id: UUID = Depends(get_current_user_id),
+    user_id: str = Depends(get_current_user_id),
 ) -> List[Dict[str, Any]]:
     # TODO: Implement resume listing using query handlers
     return [
@@ -25,7 +25,7 @@ async def list_resumes(
 @router.get("/{resume_id}")
 async def get_resume(
     resume_id: UUID,
-    user_id: UUID = Depends(get_current_user_id),
+    user_id: str = Depends(get_current_user_id),
 ) -> Dict[str, Any]:
     # TODO: Implement resume retrieval using query handlers
     return {
@@ -40,7 +40,7 @@ async def get_resume(
 @router.post("/")
 async def create_resume(
     resume_data: Dict[str, Any],
-    user_id: UUID = Depends(get_current_user_id),
+    user_id: str = Depends(get_current_user_id),
 ) -> Dict[str, Any]:
     # TODO: Implement resume creation using command handlers
     return {

@@ -1,7 +1,59 @@
 @import "tailwindcss";
 
-/* 
-  This file provides the base Tailwind imports for Shadcn UI components.
-  The consuming application should define CSS variables and utility classes
-  in their own globals.css file.
-*/
+@layer base {
+  :root {
+    /* Agent CV Brand Colors - Orange & Blue Theme */
+    --background: 220 23% 95%;           /* Light blue-gray background */
+    --foreground: 215 25% 27%;           /* Dark navy for main text */
+    --card: 220 23% 98%;                 /* Slightly lighter card background */
+    --card-foreground: 215 25% 27%;      /* Dark navy for card text */
+    --popover: 220 23% 98%;              /* Light popover background */
+    --popover-foreground: 215 25% 27%;   /* Dark navy popover text */
+    --primary: 25 95% 53%;               /* Orange from robot */
+    --primary-foreground: 0 0% 100%;     /* White text on orange */
+    --secondary: 200 18% 46%;            /* Blue-gray from robot details */
+    --secondary-foreground: 0 0% 100%;   /* White text on blue-gray */
+    --muted: 200 23% 88%;                /* Muted blue-gray */
+    --muted-foreground: 215 16% 47%;     /* Darker muted text */
+    --accent: 195 100% 50%;              /* Bright blue from "CV" text */
+    --accent-foreground: 0 0% 100%;      /* White text on accent */
+    --destructive: 0 72% 51%;            /* Standard red for errors */
+    --destructive-foreground: 0 0% 100%; /* White text on red */
+    --border: 200 18% 80%;               /* Light border color */
+    --input: 200 18% 80%;                /* Input border color */
+    --ring: 25 95% 53%;                  /* Orange focus ring */
+    --radius: 0.5rem;                    /* Standard border radius */
+  }
+
+  .dark {
+    /* Dark mode - Agent CV Brand Colors */
+    --background: 220 25% 8%;            /* Dark blue-gray background */
+    --foreground: 220 23% 95%;           /* Light blue-gray text */
+    --card: 220 25% 12%;                 /* Dark card background */
+    --card-foreground: 220 23% 95%;      /* Light text on cards */
+    --popover: 220 25% 12%;              /* Dark popover background */
+    --popover-foreground: 220 23% 95%;   /* Light popover text */
+    --primary: 25 95% 53%;               /* Orange primary (same) */
+    --primary-foreground: 220 25% 8%;    /* Dark text on orange */
+    --secondary: 200 18% 46%;            /* Blue-gray secondary (same) */
+    --secondary-foreground: 0 0% 100%;   /* White text on secondary */
+    --muted: 220 25% 16%;                /* Dark muted background */
+    --muted-foreground: 200 18% 65%;     /* Lighter muted text */
+    --accent: 195 100% 50%;              /* Bright blue accent (same) */
+    --accent-foreground: 220 25% 8%;     /* Dark text on accent */
+    --destructive: 0 72% 51%;            /* Red destructive (same) */
+    --destructive-foreground: 0 0% 100%; /* White text on red */
+    --border: 220 25% 20%;               /* Dark border */
+    --input: 220 25% 16%;                /* Dark input background */
+    --ring: 25 95% 53%;                  /* Orange focus ring */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

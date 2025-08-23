@@ -1,7 +1,7 @@
 """User aggregate root and related domain objects."""
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Optional, List
 from uuid import UUID
 import re
@@ -395,5 +395,3 @@ class User(BaseAggregateRoot):
         
         self._hashed_password = new_hashed_password
         self.update_timestamp()
-
-from datetime import timedelta  # Add this import at the top

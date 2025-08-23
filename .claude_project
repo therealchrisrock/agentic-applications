@@ -1,0 +1,58 @@
+{
+  "name": "AI Resume Generator",
+  "description": "AI-powered resume generator with Next.js T3, FastAPI backend, and browser extension",
+  "custom_instructions": "\n# AI Resume Generator - Technical Implementation Guidelines\n\n## Project Architecture\n- **Frontend**: Next.js 14 with T3 stack (TypeScript, Tailwind, tRPC, Prisma, NextAuth)\n- **Backend**: FastAPI with Domain-Driven Design architecture\n- **Extension**: WXT framework for cross-browser compatibility\n- **Database**: PostgreSQL with Prisma (frontend) and SQLAlchemy (backend)\n- **AI**: LangChain integration for resume personalization\n\n## Code Standards\n\n### TypeScript/React\n- Use strict TypeScript with proper type definitions\n- Follow T3 stack conventions and patterns\n- Implement proper error boundaries and loading states\n- Use Shadcn UI components from @repo/ui package\n- Prefer composition over inheritance\n- Use React Query for server state management\n\n### Python/FastAPI\n- Follow DDD patterns with clear aggregate boundaries\n- Use Pydantic for all data validation\n- Implement proper error handling with custom exceptions\n- Use dependency injection for services\n- Follow repository pattern for data access\n- Implement proper logging and monitoring\n\n### Database\n- Prisma schema is the source of truth\n- All migrations must be reversible\n- Use proper indexes for performance\n- Implement soft deletes where appropriate\n- Follow naming conventions (snake_case for DB, camelCase for TypeScript)\n\n### Testing\n- Unit tests for business logic\n- Integration tests for API endpoints\n- E2E tests for critical user flows\n- Mock external dependencies (AI APIs, etc.)\n\n### Performance\n- Database queries under 200ms\n- API responses under 1s\n- Frontend interactions feel instant\n- Implement proper caching strategies\n\n### Security\n- Validate all inputs\n- Use proper authentication/authorization\n- Sanitize data for XSS prevention\n- Implement rate limiting\n- Follow OWASP guidelines\n\n## Implementation Patterns\n\n### Feature Development\n1. Start with database schema changes\n2. Implement domain logic (aggregates, events)\n3. Add repository and service layers\n4. Create API endpoints\n5. Build frontend components\n6. Add comprehensive tests\n7. Update documentation\n\n### Error Handling\n- Use Result/Either patterns for operations that can fail\n- Provide meaningful error messages\n- Log errors with proper context\n- Implement retry logic for transient failures\n\n### Event-Driven Architecture\n- Use domain events for cross-boundary communication\n- Implement proper event sourcing where beneficial\n- Ensure idempotent event handlers\n- Use eventual consistency patterns\n\nWhen implementing features, always consider:\n- Maintainability and readability\n- Performance implications\n- Security considerations\n- User experience impact\n- Testing requirements\n",
+  "subagents": {
+    "frontend": {
+      "description": "Next.js T3 stack frontend development",
+      "context": "React, TypeScript, Tailwind, tRPC, Prisma, NextAuth",
+      "patterns": [
+        "T3 conventions",
+        "React best practices",
+        "Responsive design"
+      ]
+    },
+    "backend": {
+      "description": "FastAPI backend with DDD architecture",
+      "context": "Python, FastAPI, SQLAlchemy, DDD patterns, repository pattern",
+      "patterns": [
+        "Domain-driven design",
+        "Command/Query separation",
+        "Event sourcing"
+      ]
+    },
+    "database": {
+      "description": "Database schema and migration management",
+      "context": "Prisma, PostgreSQL, SQLAlchemy, migrations",
+      "patterns": [
+        "Schema-first design",
+        "Migration safety",
+        "Type generation"
+      ]
+    },
+    "ai": {
+      "description": "AI/ML integration and prompt engineering",
+      "context": "LangChain, OpenAI/Anthropic APIs, prompt optimization",
+      "patterns": [
+        "Chain of thought",
+        "Error handling",
+        "Rate limiting"
+      ]
+    },
+    "extension": {
+      "description": "Browser extension development",
+      "context": "WXT framework, content scripts, background workers",
+      "patterns": [
+        "Extension security",
+        "Cross-origin messaging",
+        "Storage management"
+      ]
+    }
+  },
+  "knowledge": {
+    "architecture": "/Users/groot/Documents/code/agentic-applications/docs/architecture.md",
+    "database_schema": "/Users/groot/Documents/code/agentic-applications/docs/database-schema.md",
+    "api_contracts": "/Users/groot/Documents/code/agentic-applications/docs/api-contracts.md",
+    "implementation_plan": "/Users/groot/Documents/code/agentic-applications/docs/implementation-plan.yaml"
+  }
+}

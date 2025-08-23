@@ -1,20 +1,54 @@
 from typing import Annotated
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer
-from uuid import UUID
+
+from ..shared.infrastructure.jwt_service import JWTService, TokenPayload
+from ..config.auth import auth_settings
 
 security = HTTPBearer()
 
+# Initialize JWT service
+jwt_service = JWTService(secret=auth_settings.jwt_secret, algorithm=auth_settings.jwt_algorithm)
 
-async def get_current_user_id(token: Annotated[str, Depends(security)]) -> UUID:
-    # TODO: Implement JWT token validation and user extraction
-    # For now, return a placeholder user ID
+
+async def get_current_token_payload(token: Annotated[str, Depends(security)]) -> TokenPayload:
+    """Extract and validate JWT token, return token payload."""
+    credentials_exception = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Could not validate credentials",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+    
     try:
-        # This would normally decode the JWT token and extract user_id
-        return UUID("123e4567-e89b-12d3-a456-426614174000")
+        # Extract token from HTTPBearer (removes 'Bearer ' prefix)
+        token_str = token.credentials
+        payload = jwt_service.verify_token(token_str)
+        
+        if payload is None:
+            raise credentials_exception
+            
+        return payload
     except Exception:
+        raise credentials_exception
+
+
+async def get_current_user_id(payload: Annotated[TokenPayload, Depends(get_current_token_payload)]) -> str:
+    """Extract user ID from validated token payload."""
+    if not payload.user_id:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid authentication credentials",
+            detail="User ID not found in token",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    return payload.user_id
+
+
+async def get_current_user_email(payload: Annotated[TokenPayload, Depends(get_current_token_payload)]) -> str:
+    """Extract user email from validated token payload."""
+    if not payload.email:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Email not found in token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return payload.email

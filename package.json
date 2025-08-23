@@ -8,6 +8,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "turbo build",
     "dev": "turbo dev",
+    "dev:web": "cd apps/web-app && pnpm dev",
+    "dev:webext": "cd apps/webext && pnpm dev",
     "lint": "turbo lint",
     "lint:fix": "turbo lint:fix",
     "format": "turbo format",
@@ -27,6 +29,7 @@
     "typescript-eslint": "^8.40.0"
   },
   "dependencies": {
-    "@agentic-applications/ui": "workspace:*"
+    "@agentic-applications/ui": "workspace:*",
+    "@heroicons/react": "^2.2.0"
   }
 }

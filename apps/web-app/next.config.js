@@ -7,6 +7,31 @@ import "./src/env.js";
 /** @type {import("next").NextConfig} */
 const config = {
   transpilePackages: ["@agentic-applications/ui"],
+  
+  async rewrites() {
+    return [
+      // Handle app subdomain routing in production
+      {
+        source: '/app/:path*',
+        destination: '/app/:path*',
+      },
+      {
+        source: '/marketing/:path*', 
+        destination: '/marketing/:path*',
+      }
+    ];
+  },
+
+  async redirects() {
+    return [
+      // Redirect /app root to /dashboard in production when accessing app subdomain directly
+      {
+        source: '/app',
+        destination: '/dashboard',
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default config;

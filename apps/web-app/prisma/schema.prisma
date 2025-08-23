@@ -14,17 +14,6 @@ datasource db {
     url      = env("DATABASE_URL")
 }
 
-model Post {
-    id        Int      @id @default(autoincrement())
-    name      String
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
-
-    createdBy   User   @relation(fields: [createdById], references: [id])
-    createdById String
-
-    @@index([name])
-}
 
 // Necessary for Next auth
 model Account {
@@ -60,9 +49,11 @@ model User {
     email         String?   @unique
     emailVerified DateTime?
     image         String?
+    password      String?   // For email/password authentication
     accounts      Account[]
     sessions      Session[]
-    posts         Post[]
+    profile       UserProfile?
+    generatedResumes GeneratedResume[]
 }
 
 model VerificationToken {
@@ -71,4 +62,164 @@ model VerificationToken {
     expires    DateTime
 
     @@unique([identifier, token])
+}
+
+model UserProfile {
+    id        String   @id @default(cuid())
+    userId    String   @unique
+    user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    
+    // Personal Information
+    fullName        String?
+    email           String?
+    phoneNumber     String?
+    location        String?
+    website         String?
+    linkedin        String?
+    github          String?
+    summary         String?
+    
+    // Original resume storage
+    originalResumeUrl      String?    // S3 URL to stored file
+    originalResumeFilename String?    // Original filename
+    originalResumeSize     Int?       // File size in bytes
+    originalResumeType     String?    // MIME type
+    resumeUploadedAt       DateTime?  // When resume was uploaded
+    
+    // Profile completion tracking
+    completionPercentage Int @default(0)
+    isCompleted         Boolean @default(false)
+    
+    // Timestamps
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    
+    // Related entities
+    education     Education[]
+    workExperience WorkExperience[]
+    skills        Skill[]
+    certifications Certification[]
+}
+
+model Education {
+    id              String      @id @default(cuid())
+    profileId       String
+    profile         UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+    
+    institution     String
+    degree          String?
+    fieldOfStudy    String?
+    startDate       DateTime?
+    endDate         DateTime?
+    isCurrent       Boolean     @default(false)
+    description     String?
+    gpa             String?
+    
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
+}
+
+model WorkExperience {
+    id              String      @id @default(cuid())
+    profileId       String
+    profile         UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+    
+    company         String
+    position        String
+    location        String?
+    startDate       DateTime?
+    endDate         DateTime?
+    isCurrent       Boolean     @default(false)
+    description     String?
+    achievements    String?     // JSON array of achievement strings
+    
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
+}
+
+model Skill {
+    id          String      @id @default(cuid())
+    profileId   String
+    profile     UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+    
+    name        String
+    category    String      // e.g., "technical", "soft", "language"
+    level       String?     // e.g., "beginner", "intermediate", "advanced", "expert"
+    
+    createdAt   DateTime    @default(now())
+    updatedAt   DateTime    @updatedAt
+}
+
+model Certification {
+    id              String      @id @default(cuid())
+    profileId       String
+    profile         UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+    
+    name            String
+    issuer          String
+    issueDate       DateTime?
+    expirationDate  DateTime?
+    credentialId    String?
+    credentialUrl   String?
+    
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
+}
+
+model ResumeTemplate {
+    id              String      @id @default(cuid())
+    name            String
+    description     String
+    category        String      // 'tech', 'creative', 'business', 'academic'
+    
+    // Template structure and styling
+    blocks          String      // JSON array of Block objects
+    globalStyles    String      // JSON object with global styling options
+    
+    // Template metadata
+    isPublic        Boolean     @default(true)
+    isActive        Boolean     @default(true)
+    previewImageUrl String?
+    
+    // Usage tracking
+    usageCount      Int         @default(0)
+    
+    // Timestamps
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
+    
+    // Relations
+    generatedResumes GeneratedResume[]
+    
+    @@index([category])
+    @@index([isPublic, isActive])
+}
+
+model GeneratedResume {
+    id              String      @id @default(cuid())
+    userId          String
+    user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+    
+    templateId      String
+    template        ResumeTemplate @relation(fields: [templateId], references: [id])
+    
+    // Resume content and metadata
+    title           String
+    content         String      // JSON object with filled template blocks
+    metadata        String?     // JSON object with generation metadata (job description, personalization settings)
+    
+    // Status and versioning
+    isActive        Boolean     @default(true)
+    version         Int         @default(1)
+    
+    // Export tracking
+    lastExportedAt  DateTime?
+    exportCount     Int         @default(0)
+    
+    // Timestamps
+    createdAt       DateTime    @default(now())
+    updatedAt       DateTime    @updatedAt
+    
+    @@index([userId])
+    @@index([templateId])
 }

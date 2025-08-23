@@ -1,16 +1,29 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from contextlib import asynccontextmanager
 
 from .middleware.auth import AuthMiddleware
 from .middleware.error_handler import ErrorHandlerMiddleware
 from .v1.router import api_v1_router
+from ..shared.infrastructure.database import init_database, close_database
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup
+    await init_database()
+    yield
+    # Shutdown
+    await close_database()
+
 
 app = FastAPI(
-    title="Agentic Resume Builder API",
-    description="FastAPI backend for AI-powered resume builder with DDD architecture",
+    title="Agent CV API",
+    description="FastAPI backend for AI-powered career acceleration platform with job analysis, CV optimization, personal microsites, and career intelligence",
     version="0.1.0",
     docs_url="/docs",
     redoc_url="/redoc",
+    lifespan=lifespan
 )
 
 app.add_middleware(
