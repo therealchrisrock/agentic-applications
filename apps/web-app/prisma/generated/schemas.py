@@ -105,6 +105,11 @@ class UserProfileBase(BaseModel):
     linkedin: Optional[str] = None
     github: Optional[str] = None
     summary: Optional[str] = None
+    originalResumeUrl: Optional[str] = None
+    originalResumeFilename: Optional[str] = None
+    originalResumeSize: Optional[int] = None
+    originalResumeType: Optional[str] = None
+    resumeUploadedAt: Optional[datetime] = None
     completionPercentage: int
     isCompleted: bool
     None

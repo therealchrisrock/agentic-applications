@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from typing import Optional
-from ....shared.application.base_command import BaseCommand
+from src.shared.application.base_command import BaseCommand
 from ..dtos.profile_dto import PersonalInfoDto, EducationDto, WorkExperienceDto, SkillDto, CertificationDto
 
 

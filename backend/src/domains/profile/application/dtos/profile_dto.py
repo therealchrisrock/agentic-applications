@@ -80,6 +80,12 @@ class ProfileDto:
     certifications: List[CertificationDto] = None
     completion_percentage: int = 0
     is_completed: bool = False
+    # Original resume metadata
+    original_resume_url: Optional[str] = None
+    original_resume_filename: Optional[str] = None
+    original_resume_size: Optional[int] = None
+    original_resume_type: Optional[str] = None
+    resume_uploaded_at: Optional[datetime] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     

@@ -2,7 +2,7 @@
 
 from typing import Optional
 from uuid import UUID
-from ....shared.application.base_handler import BaseQueryHandler
+from src.shared.application.base_handler import BaseQueryHandler
 from ..queries.get_profile_query import GetProfileByIdQuery, GetProfileByUserIdQuery
 from ..dtos.profile_dto import ProfileDto, PersonalInfoDto, EducationDto, WorkExperienceDto, SkillDto, CertificationDto
 from ...domain.profile_repository import ProfileRepository

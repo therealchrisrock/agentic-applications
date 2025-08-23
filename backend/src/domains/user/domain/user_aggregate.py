@@ -6,10 +6,10 @@ from typing import Optional, List
 from uuid import UUID
 import re
 
-from ....shared.domain.base_aggregate_root import BaseAggregateRoot
-from ....shared.domain.value_object import ValueObject
-from ....shared.domain.domain_event import DomainEvent
-from ....shared.domain.exceptions import ValidationException, BusinessRuleException
+from src.shared.domain.base_aggregate_root import BaseAggregateRoot
+from src.shared.domain.value_object import ValueObject
+from src.shared.domain.domain_event import DomainEvent
+from src.shared.domain.exceptions import ValidationException, BusinessRuleException
 
 
 @dataclass(frozen=True)
@@ -233,7 +233,7 @@ class User(BaseAggregateRoot):
         location: Optional[str] = None,
         bio: Optional[str] = None
     ) -> None:
-        \"\"\"Update user profile information.
+        """Update user profile information.
         
         Args:
             first_name: New first name
@@ -245,7 +245,7 @@ class User(BaseAggregateRoot):
         Raises:
             BusinessRuleException: If user is not active
             ValidationException: If validation fails
-        \"\"\"
+        """
         if not self._is_active:
             raise BusinessRuleException("Cannot update profile of inactive user")
         
@@ -273,7 +273,7 @@ class User(BaseAggregateRoot):
         )
     
     def change_email(self, new_email: str) -> None:
-        \"\"\"Change user's email address.
+        """Change user's email address.
         
         Args:
             new_email: New email address
@@ -281,7 +281,7 @@ class User(BaseAggregateRoot):
         Raises:
             BusinessRuleException: If user is not active
             ValidationException: If email is invalid
-        \"\"\"
+        """
         if not self._is_active:
             raise BusinessRuleException("Cannot change email of inactive user")
         
@@ -305,11 +305,11 @@ class User(BaseAggregateRoot):
         )
     
     def verify_email(self) -> None:
-        \"\"\"Mark user's email as verified.
+        """Mark user's email as verified.
         
         Raises:
             BusinessRuleException: If already verified
-        \"\"\"
+        """
         if self._is_verified:
             raise BusinessRuleException("Email is already verified")
         
@@ -317,14 +317,14 @@ class User(BaseAggregateRoot):
         self.update_timestamp()
     
     def deactivate(self, reason: str) -> None:
-        \"\"\"Deactivate user account.
+        """Deactivate user account.
         
         Args:
             reason: Reason for deactivation
             
         Raises:
             BusinessRuleException: If already inactive
-        \"\"\"
+        """
         if not self._is_active:
             raise BusinessRuleException("User is already inactive")
         
@@ -340,11 +340,11 @@ class User(BaseAggregateRoot):
         )
     
     def reactivate(self) -> None:
-        \"\"\"Reactivate user account.
+        """Reactivate user account.
         
         Raises:
             BusinessRuleException: If already active
-        \"\"\"
+        """
         if self._is_active:
             raise BusinessRuleException("User is already active")
         
@@ -354,16 +354,16 @@ class User(BaseAggregateRoot):
         self.update_timestamp()
     
     def record_successful_login(self) -> None:
-        \"\"\"Record a successful login attempt.\"\"\"
+        """Record a successful login attempt."""
         self._last_login = datetime.utcnow()
         self._failed_login_attempts = 0
         self._locked_until = None
     
     def record_failed_login(self) -> None:
-        \"\"\"Record a failed login attempt.
+        """Record a failed login attempt.
         
         Locks account after 5 failed attempts.
-        \"\"\"
+        """
         self._failed_login_attempts += 1
         
         if self._failed_login_attempts >= 5:
@@ -371,25 +371,25 @@ class User(BaseAggregateRoot):
             self._locked_until = datetime.utcnow() + timedelta(minutes=30)
             
     def is_password_valid(self, hashed_password: str) -> bool:
-        \"\"\"Check if provided password hash matches stored hash.
+        """Check if provided password hash matches stored hash.
         
         Args:
             hashed_password: Password hash to check
             
         Returns:
             True if password is valid
-        \"\"\"
+        """
         return self._hashed_password == hashed_password
     
     def update_password(self, new_hashed_password: str) -> None:
-        \"\"\"Update user's password.
+        """Update user's password.
         
         Args:
             new_hashed_password: New password hash
             
         Raises:
             BusinessRuleException: If user is not active
-        \"\"\"
+        """
         if not self._is_active:
             raise BusinessRuleException("Cannot update password of inactive user")
         

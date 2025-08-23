@@ -28,7 +28,9 @@
     /* Path Aliases */
     "baseUrl": ".",
     "paths": {
-      "~/*": ["./src/*"]
+      "~/*": ["./src/*"],
+      "@agentic-applications/ui/*": ["../../packages/ui/src/*"],
+      "@agentic-applications/ui": ["../../packages/ui/src"]
     }
   },
   "include": [

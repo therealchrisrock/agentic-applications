@@ -16,6 +16,12 @@ export const env = createEnv({
     DATABASE_URL: z.string().url(),
     BACKEND_URL: z.string().url().default("http://localhost:8000"),
     JWT_SECRET: z.string().default("your-secret-key-change-in-production"),
+    ANTHROPIC_API_KEY: z.string().optional(),
+    AWS_ACCESS_KEY_ID: z.string(),
+    AWS_SECRET_ACCESS_KEY: z.string(),
+    AWS_S3_BUCKET_NAME: z.string(),
+    AWS_S3_ENDPOINT: z.string().default("https://fly.storage.tigris.dev"),
+    AWS_REGION: z.string().default("auto"),
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
@@ -41,6 +47,12 @@ export const env = createEnv({
     DATABASE_URL: process.env.DATABASE_URL,
     BACKEND_URL: process.env.BACKEND_URL,
     JWT_SECRET: process.env.JWT_SECRET,
+    ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
+    AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
+    AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
+    AWS_S3_BUCKET_NAME: process.env.AWS_S3_BUCKET_NAME,
+    AWS_S3_ENDPOINT: process.env.AWS_S3_ENDPOINT,
+    AWS_REGION: process.env.AWS_REGION,
     NODE_ENV: process.env.NODE_ENV,
   },
   /**

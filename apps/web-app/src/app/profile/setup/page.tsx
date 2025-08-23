@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "~/trpc/react";
 import { Button } from "@agentic-applications/ui";
@@ -69,12 +69,12 @@ export default function ProfileSetupPage() {
     }
   };
 
-  const updateProfileData = (section: keyof ProfileSetupData, data: any) => {
+  const updateProfileData = useCallback((section: keyof ProfileSetupData, data: any) => {
     setProfileData(prev => ({
       ...prev,
       [section]: data,
     }));
-  };
+  }, []);
 
   const CurrentStepComponent = STEPS[currentStep]?.component;
   const isLastStep = currentStep === STEPS.length - 1;

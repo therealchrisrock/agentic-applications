@@ -16,11 +16,30 @@ import {
   BriefcaseIcon,
   StarIcon,
   DocumentCheckIcon,
+  DocumentPlusIcon,
 } from "@heroicons/react/24/outline";
+import ResumeUpload from "./_components/ResumeUpload";
+import SavedResumes from "./_components/SavedResumes";
+
+// Utility function to format dates
+const formatDate = (date: any): string => {
+  if (!date) return '';
+  if (typeof date === 'string') {
+    if (date.trim() === '') return '';
+    return date;
+  }
+  if (date instanceof Date) {
+    return date.toLocaleDateString('en-US', { 
+      year: 'numeric', 
+      month: 'short' 
+    });
+  }
+  return String(date);
+};
 
 export default function ProfilePage() {
   const router = useRouter();
-  const { data: profile, isLoading, error } = api.profile.get.useQuery();
+  const { data: profile, isLoading, error, refetch } = api.profile.get.useQuery();
 
   if (isLoading) {
     return (
@@ -35,19 +54,28 @@ export default function ProfilePage() {
 
   if (error || !profile) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <UserCircleIcon className="h-24 w-24 text-gray-400 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">No Profile Found</h2>
-          <p className="text-gray-600 mb-6">
-            It looks like you haven't created a profile yet. Let's get started!
-          </p>
-          <Link href="/profile/setup">
-            <Button className="flex items-center">
-              <PlusIcon className="w-5 h-5 mr-2" />
-              Create Your Profile
-            </Button>
-          </Link>
+      <div className="min-h-screen bg-gray-50 py-8">
+        <div className="max-w-2xl mx-auto px-4">
+          <div className="text-center mb-8">
+            <UserCircleIcon className="h-24 w-24 text-gray-400 mx-auto mb-4" />
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome to Your Profile</h1>
+            <p className="text-lg text-gray-600">
+              Let's get your profile set up. Choose how you'd like to get started:
+            </p>
+          </div>
+          
+          <div className="bg-white rounded-lg shadow-sm p-6">
+            <ResumeUpload 
+              onSuccess={() => {
+                // Refetch profile data and redirect
+                refetch();
+                router.push('/profile');
+              }}
+              onError={(error) => {
+                console.error('Resume upload error:', error);
+              }}
+            />
+          </div>
         </div>
       </div>
     );
@@ -90,11 +118,17 @@ export default function ProfilePage() {
             </div>
           )}
 
-          <div className="mt-6 flex space-x-4">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/profile/edit">
               <Button variant="outline" className="flex items-center">
                 <PencilIcon className="w-4 h-4 mr-2" />
                 Edit Profile
+              </Button>
+            </Link>
+            <Link href="/profile/update-from-resume">
+              <Button variant="outline" className="flex items-center">
+                <DocumentPlusIcon className="w-4 h-4 mr-2" />
+                Update from Resume
               </Button>
             </Link>
             <Button className="flex items-center">
@@ -133,7 +167,7 @@ export default function ProfilePage() {
                     )}
                     {(edu.startDate || edu.endDate) && (
                       <p className="text-sm text-gray-500">
-                        {edu.startDate} - {edu.isCurrent ? "Present" : edu.endDate}
+                        {formatDate(edu.startDate)} - {edu.isCurrent ? "Present" : formatDate(edu.endDate)}
                       </p>
                     )}
                     {edu.gpa && (
@@ -180,7 +214,7 @@ export default function ProfilePage() {
                     )}
                     {(work.startDate || work.endDate) && (
                       <p className="text-sm text-gray-500">
-                        {work.startDate} - {work.isCurrent ? "Present" : work.endDate}
+                        {formatDate(work.startDate)} - {work.isCurrent ? "Present" : formatDate(work.endDate)}
                       </p>
                     )}
                     {work.description && (
@@ -281,8 +315,8 @@ export default function ProfilePage() {
                     <p className="text-gray-700">{cert.issuer}</p>
                     {(cert.issueDate || cert.expirationDate) && (
                       <p className="text-sm text-gray-500">
-                        {cert.issueDate} 
-                        {cert.expirationDate && ` - ${cert.expirationDate}`}
+                        {formatDate(cert.issueDate)} 
+                        {cert.expirationDate && ` - ${formatDate(cert.expirationDate)}`}
                       </p>
                     )}
                     {cert.credentialId && (
@@ -303,6 +337,11 @@ export default function ProfilePage() {
               </div>
             )}
           </div>
+        </div>
+
+        {/* Saved Resumes Section */}
+        <div className="mt-8">
+          <SavedResumes />
         </div>
       </div>
     </div>

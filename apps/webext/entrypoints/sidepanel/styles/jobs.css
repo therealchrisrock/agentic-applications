@@ -1,0 +1,317 @@
+/* Job Dashboard Styles */
+
+/* Custom scrollbar for job list */
+.job-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.job-list::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 3px;
+}
+
+.job-list::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.job-list::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Job card animations */
+.job-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-1px);
+}
+
+/* Match score animations */
+.match-score-bar {
+  transition: width 0.8s ease-out;
+  animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+  from { width: 0; }
+  to { width: var(--target-width); }
+}
+
+/* Skeleton loading for job cards */
+.job-skeleton {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 37%, #f3f4f6 63%);
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* Filter panel animations */
+.filter-panel {
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+}
+
+.filter-panel.collapsed {
+  max-height: 0;
+  opacity: 0;
+}
+
+.filter-panel.expanded {
+  max-height: 300px;
+  opacity: 1;
+}
+
+/* Badge styles */
+.badge-excellent {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-excellent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Remote work badge */
+.remote-badge {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Salary highlight */
+.salary-highlight {
+  font-weight: 600;
+  color: #059669;
+}
+
+/* Company logo placeholder */
+.company-logo {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Job type badges */
+.job-type-fulltime {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.job-type-parttime {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.job-type-contract {
+  background-color: #ede9fe;
+  color: #7c3aed;
+}
+
+.job-type-internship {
+  background-color: #ecfdf5;
+  color: #065f46;
+}
+
+/* Stats cards */
+.stats-card {
+  background: linear-gradient(135deg, var(--bg-color) 0%, var(--bg-color-light) 100%);
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px var(--shadow-color);
+}
+
+.stats-card.blue {
+  --bg-color: #dbeafe;
+  --bg-color-light: #f0f9ff;
+  --border-color: #93c5fd;
+  --shadow-color: rgba(59, 130, 246, 0.3);
+}
+
+.stats-card.green {
+  --bg-color: #d1fae5;
+  --bg-color-light: #ecfdf5;
+  --border-color: #86efac;
+  --shadow-color: rgba(34, 197, 94, 0.3);
+}
+
+.stats-card.purple {
+  --bg-color: #e9d5ff;
+  --bg-color-light: #f3e8ff;
+  --border-color: #c084fc;
+  --shadow-color: rgba(147, 51, 234, 0.3);
+}
+
+.stats-card.orange {
+  --bg-color: #fed7aa;
+  --bg-color-light: #fff7ed;
+  --border-color: #fdba74;
+  --shadow-color: rgba(249, 115, 22, 0.3);
+}
+
+/* Modal animations */
+.modal-backdrop {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Search input focus state */
+.search-input:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Button loading state */
+.btn-loading {
+  position: relative;
+  color: transparent;
+}
+
+.btn-loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  left: 50%;
+  margin-left: -8px;
+  margin-top: -8px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Text utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .job-card {
+    margin-bottom: 8px;
+  }
+  
+  .filter-panel {
+    padding: 12px;
+  }
+}
+
+/* Dark mode support (if needed) */
+@media (prefers-color-scheme: dark) {
+  .job-card {
+    background-color: #1f2937;
+    border-color: #374151;
+  }
+  
+  .stats-card.blue {
+    --bg-color: #1e3a8a;
+    --bg-color-light: #1e40af;
+  }
+  
+  /* Add more dark mode styles as needed */
+}
+
+/* Accessibility improvements */
+.focus-visible:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Tooltip styles */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 1000;
+}
+
+.tooltip:hover::before {
+  opacity: 1;
+}

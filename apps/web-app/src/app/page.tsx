@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { type Metadata } from "next";
 import { 
   Button, 
   Card, 
@@ -11,10 +12,24 @@ import {
   AvatarFallback,
   AvatarImage
 } from "@agentic-applications/ui";
-import { Sparkles, TrendingUp, Clock, User } from "lucide-react";
+import { Sparkles, TrendingUp, Zap, Target, BarChart3, User, Globe, Chrome } from "lucide-react";
 
 import { auth } from "~/server/auth";
 import { api, HydrateClient } from "~/trpc/server";
+
+export const metadata: Metadata = {
+  title: "Agent CV - AI-Powered Resume Builder | Land Your Dream Job 10x Faster",
+  description: "Complete AI career acceleration platform with intelligent browser extension. Auto-analyze jobs, generate tailored CVs, create professional microsites. Transform your job search on Indeed, LinkedIn & beyond.",
+  openGraph: {
+    title: "Agent CV - AI-Powered Resume Builder | Land Your Dream Job 10x Faster",
+    description: "Complete AI career acceleration platform with intelligent browser extension. Auto-analyze jobs, generate tailored CVs, create professional microsites. Transform your job search on Indeed, LinkedIn & beyond.",
+    url: "https://agentcv.com",
+  },
+  twitter: {
+    title: "Agent CV - AI-Powered Resume Builder | Land Your Dream Job 10x Faster",
+    description: "Complete AI career acceleration platform with intelligent browser extension. Auto-analyze jobs, generate tailored CVs, create professional microsites.",
+  },
+};
 
 export default async function Home() {
   const session = await auth();
@@ -54,6 +69,16 @@ export default async function Home() {
                       Dashboard
                     </Button>
                   </Link>
+                  <Link href="/jobs">
+                    <Button variant="ghost" size="sm">
+                      Jobs
+                    </Button>
+                  </Link>
+                  <Link href="/resumes">
+                    <Button variant="ghost" size="sm">
+                      Resumes
+                    </Button>
+                  </Link>
                   <Avatar className="w-8 h-8">
                     <AvatarImage src={session.user.image ?? "/professional-headshot.png"} />
                     <AvatarFallback className="bg-primary text-primary-foreground">
@@ -81,14 +106,13 @@ export default async function Home() {
         <section className="container mx-auto px-4 py-16 text-center">
           <Badge className="mb-4">
             <Sparkles className="w-3 h-3 mr-1" />
-            AI-Powered CV Builder
+            AI Career Acceleration Platform
           </Badge>
           <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
-            Build CVs That Get You <span className="text-primary">Hired</span>
+            Land Your Dream Job <span className="text-primary">10x Faster</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Create professional, ATS-friendly CVs in minutes with our AI-powered platform. Stand out from the crowd
-            with personalized content and modern templates.
+            The complete AI-powered job search platform with intelligent browser extension. Analyze jobs as you browse, auto-fill applications with optimized CVs, create your professional microsite, and accelerate your career with real-time intelligence.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             {session?.user ? (
@@ -108,7 +132,7 @@ export default async function Home() {
               <>
                 <Link href="/auth/signup">
                   <Button size="lg">
-                    Start Building Free
+                    Accelerate Your Career
                   </Button>
                 </Link>
                 <Link href="/templates">
@@ -126,53 +150,103 @@ export default async function Home() {
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-foreground mb-4">Why Choose Agent CV?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Our platform combines cutting-edge AI with professional design to help you create CVs that stand out in
-              today&apos;s competitive job market.
+              From intelligent browser extension that works on job boards like Indeed and LinkedIn, to automated CV optimization and personalized microsites, Agent CV transforms every step of your job search with seamless automation.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card>
               <CardHeader>
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Sparkles className="w-6 h-6 text-primary" />
+                  <Chrome className="w-6 h-6 text-primary" />
                 </div>
-                <CardTitle>AI-Powered Content</CardTitle>
+                <CardTitle>Intelligent Browser Extension</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Generate compelling bullet points and descriptions tailored to your industry and experience level with
-                  advanced AI technology.
+                  Works seamlessly on Indeed, LinkedIn, and job boards. Auto-analyzes postings, generates tailored CVs, and fills applications with optimized data instantly.
                 </CardDescription>
               </CardContent>
             </Card>
             <Card>
               <CardHeader>
                 <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
-                  <TrendingUp className="w-6 h-6 text-accent" />
+                  <Zap className="w-6 h-6 text-accent" />
                 </div>
-                <CardTitle>ATS Optimization</CardTitle>
+                <CardTitle>Instant CV Optimization</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Ensure your CV passes Applicant Tracking Systems with our ATS-friendly templates and keyword
-                  optimization features.
+                  AI automatically tailors your CV for each job application, optimizing keywords, skills, and content to maximize your ATS score and interview chances.
                 </CardDescription>
               </CardContent>
             </Card>
             <Card>
               <CardHeader>
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Clock className="w-6 h-6 text-primary" />
+                  <BarChart3 className="w-6 h-6 text-primary" />
                 </div>
-                <CardTitle>Quick & Easy</CardTitle>
+                <CardTitle>Career Intelligence</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Build professional CVs in minutes, not hours. Our intuitive interface makes CV creation fast and
-                  effortless.
+                  Track applications, monitor success rates, and get AI-powered insights to continuously improve your job search strategy and land offers faster.
                 </CardDescription>
               </CardContent>
             </Card>
+            <Card>
+              <CardHeader>
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                  <Globe className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle>Personal Microsite</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  Get your own professional website with a personalized subdomain. Showcase your portfolio, track visitors, and establish your online presence instantly.
+                </CardDescription>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Extension Workflow Section */}
+        <section className="bg-muted/30 py-16">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-foreground mb-4">Experience Seamless Job Board Integration</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Our intelligent browser extension transforms how you interact with job boards, providing real-time assistance as you browse and apply.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-primary font-bold text-xl">1</span>
+                </div>
+                <h3 className="text-lg font-semibold mb-2">Browse & Analyze</h3>
+                <p className="text-sm text-muted-foreground">
+                  Visit any job posting on Indeed, LinkedIn, or company websites. Our extension instantly analyzes requirements and shows your compatibility score.
+                </p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-primary font-bold text-xl">2</span>
+                </div>
+                <h3 className="text-lg font-semibold mb-2">Generate & Optimize</h3>
+                <p className="text-sm text-muted-foreground">
+                  Click "Generate Tailored CV" and watch as AI creates a perfectly optimized resume for that specific role, highlighting relevant skills and experience.
+                </p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-primary font-bold text-xl">3</span>
+                </div>
+                <h3 className="text-lg font-semibold mb-2">Apply Instantly</h3>
+                <p className="text-sm text-muted-foreground">
+                  Auto-fill application forms with optimized data, attach your tailored CV, and submit—all without leaving the job posting page.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -180,9 +254,9 @@ export default async function Home() {
         <section className="container mx-auto px-4 py-16">
           <Card className="text-center p-8">
             <CardHeader>
-              <CardTitle className="text-3xl">Ready to Build Your Perfect CV?</CardTitle>
+              <CardTitle className="text-3xl">Ready to Accelerate Your Career?</CardTitle>
               <CardDescription className="text-lg">
-                Join thousands of job seekers who have landed their dream jobs with Agent CV.
+                Join thousands of professionals who have landed their dream jobs 10x faster with Agent CV's complete career acceleration suite.
               </CardDescription>
             </CardHeader>
             <CardContent>

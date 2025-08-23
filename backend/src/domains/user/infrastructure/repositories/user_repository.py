@@ -91,7 +91,7 @@ class SQLAlchemyUserRepository(IUserRepository):
         return user
     
     def _aggregate_to_model(self, aggregate: User, model: Optional[UserModel] = None) -> UserModel:
-        \"\"\"Convert User aggregate to SQLAlchemy model.
+        """Convert User aggregate to SQLAlchemy model.
         
         Args:
             aggregate: User aggregate
@@ -99,7 +99,7 @@ class SQLAlchemyUserRepository(IUserRepository):
             
         Returns:
             SQLAlchemy model instance
-        \"\"\"
+        """
         if model is None:
             model = UserModel(id=aggregate.id)
         
@@ -122,14 +122,14 @@ class SQLAlchemyUserRepository(IUserRepository):
         return model
     
     async def add(self, entity: User) -> None:
-        \"\"\"Add a new user to the repository.
+        """Add a new user to the repository.
         
         Args:
             entity: User aggregate to add
             
         Raises:
             IntegrityError: If user with same email already exists
-        \"\"\"
+        """
         model = self._aggregate_to_model(entity)
         self.session.add(model)
         self._track_aggregate(entity)
@@ -137,19 +137,19 @@ class SQLAlchemyUserRepository(IUserRepository):
         try:
             await self.session.flush()
         except IntegrityError as e:
-            if \"email\" in str(e):
-                raise ValueError(f\"User with email {entity.email} already exists\")
+            if "email" in str(e):
+                raise ValueError(f"User with email {entity.email} already exists")
             raise
     
     async def get_by_id(self, entity_id: UUID) -> Optional[User]:
-        \"\"\"Get a user by ID.
+        """Get a user by ID.
         
         Args:
             entity_id: User ID
             
         Returns:
             User if found, None otherwise
-        \"\"\"
+        """
         result = await self.session.execute(
             select(UserModel).where(UserModel.id == entity_id)
         )
@@ -163,7 +163,7 @@ class SQLAlchemyUserRepository(IUserRepository):
         return None
     
     async def update(self, entity: User) -> None:
-        \"\"\"Update an existing user.
+        """Update an existing user.
         
         Args:
             entity: User aggregate to update
@@ -171,19 +171,19 @@ class SQLAlchemyUserRepository(IUserRepository):
         Raises:
             EntityNotFoundException: If user not found
             ConcurrencyException: If version conflict
-        \"\"\"
+        """
         result = await self.session.execute(
             select(UserModel).where(UserModel.id == entity.id)
         )
         model = result.scalar_one_or_none()
         
         if not model:
-            raise EntityNotFoundException(f\"User {entity.id} not found\")
+            raise EntityNotFoundException(f"User {entity.id} not found")
         
         # Check optimistic locking
         if model.version != entity.version:
             raise ConcurrencyException(
-                f\"User {entity.id} has been modified by another process\"
+                f"User {entity.id} has been modified by another process"
             )
         
         self._aggregate_to_model(entity, model)
@@ -192,32 +192,32 @@ class SQLAlchemyUserRepository(IUserRepository):
         try:
             await self.session.flush()
         except IntegrityError as e:
-            if \"email\" in str(e):
-                raise ValueError(f\"User with email {entity.email} already exists\")
+            if "email" in str(e):
+                raise ValueError(f"User with email {entity.email} already exists")
             raise
     
     async def delete(self, entity_id: UUID) -> None:
-        \"\"\"Delete a user.
+        """Delete a user.
         
         Args:
             entity_id: User ID to delete
             
         Raises:
             EntityNotFoundException: If user not found
-        \"\"\"
+        """
         result = await self.session.execute(
             select(UserModel).where(UserModel.id == entity_id)
         )
         model = result.scalar_one_or_none()
         
         if not model:
-            raise EntityNotFoundException(f\"User {entity_id} not found\")
+            raise EntityNotFoundException(f"User {entity_id} not found")
         
         await self.session.delete(model)
         await self.session.flush()
     
     async def list_all(self, limit: int = 100, offset: int = 0) -> List[User]:
-        \"\"\"List all users.
+        """List all users.
         
         Args:
             limit: Maximum number of results
@@ -225,7 +225,7 @@ class SQLAlchemyUserRepository(IUserRepository):
             
         Returns:
             List of users
-        \"\"\"
+        """
         result = await self.session.execute(
             select(UserModel)
             .order_by(UserModel.created_at.desc())
@@ -241,14 +241,14 @@ class SQLAlchemyUserRepository(IUserRepository):
         return users
     
     async def find_by_email(self, email: str) -> Optional[User]:
-        \"\"\"Find a user by email address.
+        """Find a user by email address.
         
         Args:
             email: Email address to search for
             
         Returns:
             User if found, None otherwise
-        \"\"\"
+        """
         result = await self.session.execute(
             select(UserModel).where(UserModel.email == email)
         )
@@ -262,14 +262,14 @@ class SQLAlchemyUserRepository(IUserRepository):
         return None
     
     async def email_exists(self, email: str) -> bool:
-        \"\"\"Check if an email address is already registered.
+        """Check if an email address is already registered.
         
         Args:
             email: Email address to check
             
         Returns:
             True if email exists
-        \"\"\"
+        """
         result = await self.session.execute(
             select(exists().where(UserModel.email == email))
         )
@@ -280,7 +280,7 @@ class SQLAlchemyUserRepository(IUserRepository):
         limit: int = 100,
         offset: int = 0
     ) -> List[User]:
-        \"\"\"Find all active users.
+        """Find all active users.
         
         Args:
             limit: Maximum number of results
@@ -288,7 +288,7 @@ class SQLAlchemyUserRepository(IUserRepository):
             
         Returns:
             List of active users
-        \"\"\"
+        """
         result = await self.session.execute(
             select(UserModel)
             .where(UserModel.is_active == True)
@@ -310,7 +310,7 @@ class SQLAlchemyUserRepository(IUserRepository):
         limit: int = 100,
         offset: int = 0
     ) -> List[User]:
-        \"\"\"Find users matching a specification.
+        """Find users matching a specification.
         
         Args:
             specification: Specification to match
@@ -319,7 +319,7 @@ class SQLAlchemyUserRepository(IUserRepository):
             
         Returns:
             List of matching users
-        \"\"\"
+        """
         query = select(UserModel)
         
         # Apply specification as SQL clause
@@ -341,14 +341,14 @@ class SQLAlchemyUserRepository(IUserRepository):
         self,
         specification: Specification[User]
     ) -> int:
-        \"\"\"Count users matching a specification.
+        """Count users matching a specification.
         
         Args:
             specification: Specification to match
             
         Returns:
             Count of matching users
-        \"\"\"
+        """
         query = select(func.count()).select_from(UserModel)
         
         # Apply specification as SQL clause

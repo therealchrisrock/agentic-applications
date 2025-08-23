@@ -6,27 +6,27 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   
-  /* Register Shadcn colors as Tailwind color utilities */
-  --color-background: oklch(from white l c h);
-  --color-foreground: oklch(from #0f172a l c h);
-  --color-card: oklch(from white l c h);
-  --color-card-foreground: oklch(from #0f172a l c h);
-  --color-popover: oklch(from white l c h);
-  --color-popover-foreground: oklch(from #0f172a l c h);
-  --color-primary: oklch(from #0f172a l c h);
-  --color-primary-foreground: oklch(from #f8fafc l c h);
-  --color-secondary: oklch(from #f1f5f9 l c h);
-  --color-secondary-foreground: oklch(from #0f172a l c h);
-  --color-muted: oklch(from #f1f5f9 l c h);
-  --color-muted-foreground: oklch(from #64748b l c h);
-  --color-accent: oklch(from #f1f5f9 l c h);
-  --color-accent-foreground: oklch(from #0f172a l c h);
-  --color-destructive: oklch(from #ef4444 l c h);
-  --color-destructive-foreground: oklch(from #f8fafc l c h);
-  --color-border: oklch(from #e2e8f0 l c h);
-  --color-input: oklch(from #e2e8f0 l c h);
-  --color-ring: oklch(from #0f172a l c h);
-  --radius: 0.5rem;
+  /* Agent CV Brand Colors - Orange & Blue Theme (OKLCH) */
+  --color-background: oklch(97.5% 0.025 255);           /* Light blue-gray background */
+  --color-foreground: oklch(47% 0.07 255);              /* Dark navy for main text */
+  --color-card: oklch(99% 0.015 255);                   /* Slightly lighter card background */
+  --color-card-foreground: oklch(47% 0.07 255);         /* Dark navy for card text */
+  --color-popover: oklch(99% 0.015 255);                /* Light popover background */
+  --color-popover-foreground: oklch(47% 0.07 255);      /* Dark navy popover text */
+  --color-primary: oklch(75% 0.19 45);                  /* Orange from robot */
+  --color-primary-foreground: oklch(100% 0 0);          /* White text on orange */
+  --color-secondary: oklch(62% 0.07 240);               /* Blue-gray from robot details */
+  --color-secondary-foreground: oklch(100% 0 0);        /* White text on blue-gray */
+  --color-muted: oklch(92% 0.03 240);                   /* Muted blue-gray */
+  --color-muted-foreground: oklch(55% 0.045 255);       /* Darker muted text */
+  --color-accent: oklch(80% 0.19 230);                  /* Bright blue from "CV" text */
+  --color-accent-foreground: oklch(100% 0 0);           /* White text on accent */
+  --color-destructive: oklch(62% 0.19 29);              /* Standard red for errors */
+  --color-destructive-foreground: oklch(100% 0 0);      /* White text on red */
+  --color-border: oklch(88% 0.03 240);                  /* Light border color */
+  --color-input: oklch(88% 0.03 240);                   /* Input border color */
+  --color-ring: oklch(75% 0.19 45);                     /* Orange focus ring */
+  --radius: 0.5rem;                                     /* Standard border radius */
 }
 
 @layer base {
@@ -53,25 +53,26 @@
   }
   
   .dark {
-    --color-background: #0f172a;
-    --color-foreground: #f8fafc;
-    --color-card: #0f172a;
-    --color-card-foreground: #f8fafc;
-    --color-popover: #0f172a;
-    --color-popover-foreground: #f8fafc;
-    --color-primary: #f8fafc;
-    --color-primary-foreground: #0f172a;
-    --color-secondary: #1e293b;
-    --color-secondary-foreground: #f8fafc;
-    --color-muted: #1e293b;
-    --color-muted-foreground: #94a3b8;
-    --color-accent: #1e293b;
-    --color-accent-foreground: #f8fafc;
-    --color-destructive: #dc2626;
-    --color-destructive-foreground: #f8fafc;
-    --color-border: #1e293b;
-    --color-input: #1e293b;
-    --color-ring: #cbd5e1;
+    /* Dark mode - Agent CV Brand Colors */
+    --color-background: hsl(220 25% 8%);            /* Dark blue-gray background */
+    --color-foreground: hsl(220 23% 95%);           /* Light blue-gray text */
+    --color-card: hsl(220 25% 12%);                 /* Dark card background */
+    --color-card-foreground: hsl(220 23% 95%);      /* Light text on cards */
+    --color-popover: hsl(220 25% 12%);              /* Dark popover background */
+    --color-popover-foreground: hsl(220 23% 95%);   /* Light popover text */
+    --color-primary: hsl(25 95% 53%);               /* Orange primary (same) */
+    --color-primary-foreground: hsl(220 25% 8%);    /* Dark text on orange */
+    --color-secondary: hsl(200 18% 46%);            /* Blue-gray secondary (same) */
+    --color-secondary-foreground: hsl(0 0% 100%);   /* White text on secondary */
+    --color-muted: hsl(220 25% 16%);                /* Dark muted background */
+    --color-muted-foreground: hsl(200 18% 65%);     /* Lighter muted text */
+    --color-accent: hsl(195 100% 50%);              /* Bright blue accent (same) */
+    --color-accent-foreground: hsl(220 25% 8%);     /* Dark text on accent */
+    --color-destructive: hsl(0 72% 51%);            /* Red destructive (same) */
+    --color-destructive-foreground: hsl(0 0% 100%); /* White text on red */
+    --color-border: hsl(220 25% 20%);               /* Dark border */
+    --color-input: hsl(220 25% 16%);                /* Dark input background */
+    --color-ring: hsl(25 95% 53%);                  /* Orange focus ring */
   }
   
   * {
@@ -82,4 +83,19 @@
     background-color: var(--background);
     color: var(--foreground);
   }
+}
+
+/* Utility classes for text truncation */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }

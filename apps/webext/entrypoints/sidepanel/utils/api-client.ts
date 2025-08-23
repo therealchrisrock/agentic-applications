@@ -1,3 +1,5 @@
+import { browser } from 'wxt/browser';
+
 interface ApiClientOptions {
   method?: string;
   body?: object;
@@ -13,7 +15,7 @@ class ExtensionApiClient {
 
   async getAuthToken(): Promise<string | null> {
     try {
-      const result = await chrome.storage.local.get(['authToken']);
+      const result = await browser.storage.local.get(['authToken']);
       return result.authToken || null;
     } catch (error) {
       console.error('Error getting auth token:', error);
@@ -51,7 +53,7 @@ class ExtensionApiClient {
     if (!response.ok) {
       if (response.status === 401) {
         // Clear invalid token
-        await chrome.storage.local.remove(['authToken', 'user']);
+        await browser.storage.local.remove(['authToken', 'user']);
         throw new Error('Authentication expired. Please sign in again.');
       }
       

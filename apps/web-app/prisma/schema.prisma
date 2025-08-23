@@ -79,6 +79,13 @@ model UserProfile {
     github          String?
     summary         String?
     
+    // Original resume storage
+    originalResumeUrl      String?    // S3 URL to stored file
+    originalResumeFilename String?    // Original filename
+    originalResumeSize     Int?       // File size in bytes
+    originalResumeType     String?    // MIME type
+    resumeUploadedAt       DateTime?  // When resume was uploaded
+    
     // Profile completion tracking
     completionPercentage Int @default(0)
     isCompleted         Boolean @default(false)

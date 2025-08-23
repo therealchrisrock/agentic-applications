@@ -3,7 +3,7 @@ from typing import Optional, List
 from uuid import UUID
 from pydantic import BaseModel
 
-from ....shared.application.base_dto import BaseDTO
+from src.shared.application.base_dto import BaseDTO
 
 
 class JobLocationDTO(BaseModel):

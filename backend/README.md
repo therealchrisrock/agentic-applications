@@ -1,20 +1,21 @@
 # Agent CV - Backend
 
-An AI-powered CV builder backend built with FastAPI, featuring Domain-Driven Design (DDD) and CQRS architecture patterns. This application provides intelligent CV generation, job matching, and personalization services using modern Python technologies.
+Backend API for Agent CV, the complete AI-powered career acceleration platform. Built with FastAPI and Domain-Driven Design (DDD), providing intelligent job analysis, CV optimization, personal microsite management, career analytics, and automated application services.
 
 ## 🏗️ Architecture Overview
 
 This backend follows **Domain-Driven Design (DDD)** principles with **Command Query Responsibility Segregation (CQRS)** patterns, organized into three bounded contexts:
 
 - **👤 User Domain**: User management, authentication, and profile handling
-- **📄 CV Domain**: CV creation, templates, AI generation, and content management  
-- **💼 Job Domain**: Job applications, matching algorithms, and career analysis
+- **📄 CV Domain**: CV creation, templates, AI optimization, and ATS scoring  
+- **💼 Job Domain**: Real-time job analysis, matching algorithms, and career intelligence
+- **🌐 Microsite Domain**: Personal website generation, subdomain management, and analytics
 
 ### Core Technologies
 - **FastAPI** - Modern, fast web framework with automatic API documentation
 - **SQLAlchemy 2.0** - Async ORM with declarative models
 - **Alembic** - Database migrations and schema management
-- **LangChain + OpenAI** - AI services for resume generation and analysis
+- **LangChain + Anthropic Claude** - AI services for resume generation and analysis
 - **Pydantic** - Data validation and settings management
 - **UV** - Fast Python package manager and virtual environment tool
 
@@ -48,8 +49,10 @@ SECRET_KEY=your-super-secret-key-here-use-openssl-rand-hex-32
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 
-# AI Services
-OPENAI_API_KEY=sk-your-openai-api-key-here
+# AI Services (Claude is the default provider)
+LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=your-anthropic-api-key-here
+OPENAI_API_KEY=sk-your-openai-api-key-here  # Optional, only needed if using OpenAI
 LANGCHAIN_TRACING_V2=false
 LANGCHAIN_API_KEY=your-langchain-api-key-here
 

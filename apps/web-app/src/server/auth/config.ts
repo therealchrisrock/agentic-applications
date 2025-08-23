@@ -31,12 +31,24 @@ declare module "next-auth" {
   }
 }
 
+declare module "next-auth/jwt" {
+  interface JWT {
+    id?: string;
+    email?: string;
+    name?: string;
+  }
+}
+
 /**
  * Options for NextAuth.js used to configure adapters, providers, callbacks, etc.
  *
  * @see https://next-auth.js.org/configuration/options
  */
-export const authConfig = {
+const authConfig = {
+  // IMPORTANT: Credentials provider requires JWT session strategy
+  session: {
+    strategy: "jwt" as const,
+  },
   providers: [
     CredentialsProvider({
       name: "credentials",
@@ -89,20 +101,38 @@ export const authConfig = {
   ],
   adapter: PrismaAdapter(db),
   callbacks: {
-    session: async ({ session, user }) => {
+    // JWT callback runs whenever a JWT is created/updated
+    jwt: async ({ token, user }) => {
+      // Initial sign in - user object is only available on first JWT creation
+      if (user) {
+        token.id = user.id;
+        token.email = user.email;
+        token.name = user.name;
+      }
+      return token;
+    },
+    // Session callback runs whenever a session is checked
+    session: async ({ session, token }) => {
+      // When using JWT strategy, we get token instead of user
       const sessionWithId = {
         ...session,
         user: {
           ...session.user,
-          id: user.id,
+          id: token.id as string,
+          email: token.email as string,
+          name: token.name as string,
         },
       };
 
       // Generate API token for backend authentication
-      if (user.id && user.email) {
+      if (token.id && token.email) {
         try {
           const { generateApiToken } = await import("./api-token");
-          const apiToken = await generateApiToken(user.id, user.email, user.name);
+          const apiToken = await generateApiToken(
+            token.id as string, 
+            token.email as string, 
+            token.name as string | null
+          );
           if (apiToken) {
             sessionWithId.apiToken = apiToken;
           }
@@ -113,8 +143,16 @@ export const authConfig = {
 
       return sessionWithId;
     },
-    redirect: ({ url, baseUrl }) => {
-      // After sign in, redirect to dashboard
+    redirect: async ({ url, baseUrl }) => {
+      // This callback is only used when redirect: true in signIn()
+      // Since we're using redirect: false in our forms, this is mainly for OAuth
+      
+      // If a callbackUrl is provided in the URL, use it
+      if (url.startsWith(baseUrl)) {
+        return url;
+      }
+      
+      // Default to dashboard for OAuth sign-ins
       return `${baseUrl}/dashboard`;
     },
   },
@@ -130,3 +168,5 @@ export const authConfig = {
     },
   },
 } satisfies NextAuthConfig;
+
+export { authConfig };

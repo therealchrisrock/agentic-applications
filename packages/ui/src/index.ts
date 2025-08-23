@@ -11,6 +11,8 @@ export { ScrollArea } from './components/scroll-area';
 export { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './components/select';
 export { Separator } from './components/separator';
 export { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from './components/sheet';
+export { Collapsible, CollapsibleContent, CollapsibleTrigger } from './components/collapsible';
+export { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './components/dialog';
 export { Tabs, TabsContent, TabsList, TabsTrigger } from './components/tabs';
 export { Textarea } from './components/textarea';
 

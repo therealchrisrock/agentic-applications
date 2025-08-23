@@ -36,16 +36,26 @@ export function SignUpForm() {
         return;
       }
 
+      // Sign in immediately after successful signup
       const result = await signIn("credentials", {
         email,
         password,
-        redirect: false,
+        redirect: false, // We handle redirect manually
       });
 
       if (result?.error) {
-        setError("Account created but sign in failed");
+        console.error("Auto sign-in failed after signup:", result.error);
+        setError("Account created successfully, but automatic sign-in failed. Please try signing in manually.");
+        // Redirect to sign-in page if auto-login fails
+        router.push("/auth/signin");
+      } else if (result?.ok) {
+        // Successfully signed in after signup - go to welcome page
+        router.push("/welcome");
+        router.refresh(); // Force refresh to ensure session is updated
       } else {
-        router.push("/dashboard");
+        // Something unexpected happened, still go to welcome
+        router.push("/welcome");
+        router.refresh();
       }
     } catch (error) {
       setError("Something went wrong");
@@ -57,7 +67,7 @@ export function SignUpForm() {
   const handleDiscordSignIn = async () => {
     setIsLoading(true);
     try {
-      await signIn("discord", { callbackUrl: "/dashboard" });
+      await signIn("discord", { callbackUrl: "/welcome" });
     } catch (error) {
       setError("Discord sign in failed");
       setIsLoading(false);

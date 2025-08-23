@@ -357,6 +357,60 @@ class Resume(BaseAggregateRoot):
             exported_at=export_record.exported_at
         ))
 
+    def create_enhanced_version(
+        self,
+        enhanced_content: str,
+        enhancement_type: str = "ai_enhanced",
+        job_description: Optional[str] = None
+    ) -> "Resume":
+        """Create an enhanced version of the resume"""
+        enhanced_resume_id = self._generate_id()
+        
+        # Parse enhanced content if it's structured
+        import json
+        try:
+            enhanced_structured_data = json.loads(enhanced_content) if enhanced_content.startswith('{') else {"enhanced_text": enhanced_content}
+        except json.JSONDecodeError:
+            enhanced_structured_data = {"enhanced_text": enhanced_content}
+        
+        enhanced_content_obj = ResumeContent(
+            structured_data=enhanced_structured_data,
+            rendered_blocks=self._content.rendered_blocks,
+            generated_html=self._content.generated_html,
+            generated_css=self._content.generated_css
+        )
+        
+        # Update metadata with enhancement info
+        enhanced_metadata = ResumeMetadata(
+            job_title=self._metadata.job_title,
+            company=self._metadata.company,
+            job_description=job_description or self._metadata.job_description,
+            custom_notes=f"{enhancement_type} version of {self._title}",
+            target_industry=self._metadata.target_industry,
+            experience_level=self._metadata.experience_level
+        )
+        
+        enhanced_resume = Resume(
+            id=enhanced_resume_id,
+            user_id=self._user_id,
+            profile_id=self._profile_id,
+            template_id=self._template_id,
+            title=f"{self._title} ({enhancement_type})",
+            content=enhanced_content_obj,
+            status=ResumeStatus.DRAFT,
+            metadata=enhanced_metadata,
+            created_at=datetime.utcnow()
+        )
+        
+        enhanced_resume.add_domain_event(ResumeGeneratedEvent(
+            aggregate_id=enhanced_resume_id,
+            user_id=self._user_id,
+            template_id=self._template_id,
+            title=enhanced_resume.title
+        ))
+        
+        return enhanced_resume
+
     def delete(self):
         """Mark resume for deletion"""
         self.add_domain_event(ResumeDeletedEvent(

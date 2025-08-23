@@ -2,15 +2,32 @@ from datetime import datetime
 from typing import Optional, List
 from uuid import UUID, uuid4
 
-from ...shared.domain.base_aggregate_root import BaseAggregateRoot
-from ...shared.domain.value_object import ValueObject
+from src.shared.domain.base_aggregate_root import BaseAggregateRoot
+from src.shared.domain.value_object import ValueObject
 
 
 class JobLocation(ValueObject):
     def __init__(self, city: str, state: Optional[str] = None, country: str = "US"):
-        self.city = city
-        self.state = state
-        self.country = country
+        super().__init__(city=city, state=state, country=country)
+
+    @property
+    def city(self) -> str:
+        return self._attributes["city"]
+
+    @property
+    def state(self) -> Optional[str]:
+        return self._attributes["state"]
+
+    @property
+    def country(self) -> str:
+        return self._attributes["country"]
+
+    def _validate(self) -> None:
+        """Validate the job location"""
+        if not self._attributes["city"] or not self._attributes["city"].strip():
+            raise ValueError("City is required")
+        if not self._attributes["country"] or not self._attributes["country"].strip():
+            raise ValueError("Country is required")
 
     def __str__(self) -> str:
         if self.state:
@@ -21,10 +38,34 @@ class JobLocation(ValueObject):
 class JobSalary(ValueObject):
     def __init__(self, min_salary: Optional[float] = None, max_salary: Optional[float] = None, 
                  currency: str = "USD", interval: str = "yearly"):
-        self.min_salary = min_salary
-        self.max_salary = max_salary
-        self.currency = currency
-        self.interval = interval  # yearly, hourly, monthly
+        super().__init__(min_salary=min_salary, max_salary=max_salary, currency=currency, interval=interval)
+
+    @property
+    def min_salary(self) -> Optional[float]:
+        return self._attributes["min_salary"]
+
+    @property
+    def max_salary(self) -> Optional[float]:
+        return self._attributes["max_salary"]
+
+    @property
+    def currency(self) -> str:
+        return self._attributes["currency"]
+
+    @property
+    def interval(self) -> str:
+        return self._attributes["interval"]
+
+    def _validate(self) -> None:
+        """Validate the job salary"""
+        if self._attributes["min_salary"] is not None and self._attributes["min_salary"] < 0:
+            raise ValueError("Minimum salary cannot be negative")
+        if self._attributes["max_salary"] is not None and self._attributes["max_salary"] < 0:
+            raise ValueError("Maximum salary cannot be negative")
+        if (self._attributes["min_salary"] is not None and 
+            self._attributes["max_salary"] is not None and 
+            self._attributes["min_salary"] > self._attributes["max_salary"]):
+            raise ValueError("Minimum salary cannot be greater than maximum salary")
 
     def __str__(self) -> str:
         if self.min_salary and self.max_salary:

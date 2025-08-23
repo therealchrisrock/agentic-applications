@@ -2,7 +2,7 @@
 
 from typing import Optional
 from uuid import UUID
-from ....shared.application.base_handler import BaseCommandHandler
+from src.shared.application.base_handler import BaseCommandHandler
 from src.shared.infrastructure.unit_of_work import UnitOfWork
 from ..commands.create_profile_command import CreateProfileCommand
 from ..commands.update_profile_command import (

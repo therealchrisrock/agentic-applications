@@ -1,7 +1,7 @@
 """Template query definitions."""
 from dataclasses import dataclass
 from typing import Optional, List
-from ....shared.application.base_query import BaseQuery
+from src.shared.application.base_query import BaseQuery
 
 
 @dataclass

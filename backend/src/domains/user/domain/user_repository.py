@@ -5,7 +5,7 @@ from typing import Optional, List
 from uuid import UUID
 
 from src.shared.infrastructure.base_repository import BaseRepository
-from ....shared.domain.specification import Specification
+from src.shared.domain.specification import Specification
 from .user_aggregate import User, Email
 
 

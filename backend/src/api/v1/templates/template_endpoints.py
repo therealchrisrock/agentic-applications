@@ -3,13 +3,13 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ....shared.infrastructure.database import get_database_session
-from ....shared.infrastructure.schemas import (
+from src.shared.infrastructure.database import get_database_session
+from src.shared.infrastructure.schemas import (
     ResumeTemplateResponse,
     ResumeTemplateCreate,
     ResumeTemplateUpdate
 )
-from ....domains.template.infrastructure.repositories.sqlalchemy_template_repository import SqlAlchemyTemplateRepository
+from src.domains.template.infrastructure.repositories.sqlalchemy_template_repository import SqlAlchemyTemplateRepository
 
 
 router = APIRouter()
@@ -189,7 +189,7 @@ async def create_template(
 ):
     """Create a new template."""
     import json
-    from ....domains.template.domain.template_aggregate import ResumeTemplate, Block, BlockStyles, GlobalStyles
+    from src.domains.template.domain.template_aggregate import ResumeTemplate, Block, BlockStyles, GlobalStyles
     
     # Parse blocks from JSON string
     try:
@@ -277,7 +277,7 @@ async def update_template(
         import json
         try:
             blocks_data = json.loads(request.blocks)
-            from ....domains.template.domain.template_aggregate import Block, BlockStyles
+            from src.domains.template.domain.template_aggregate import Block, BlockStyles
             
             blocks = []
             for block_data in blocks_data:
@@ -300,7 +300,7 @@ async def update_template(
         import json
         try:
             global_styles_data = json.loads(request.globalStyles)
-            from ....domains.template.domain.template_aggregate import GlobalStyles
+            from src.domains.template.domain.template_aggregate import GlobalStyles
             global_styles = GlobalStyles(**global_styles_data)
         except (json.JSONDecodeError, TypeError):
             raise HTTPException(

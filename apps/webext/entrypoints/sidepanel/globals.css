@@ -3,27 +3,27 @@
 @config "../../tailwind.config.js";
 
 @theme {
-  /* Green theme colors for Agent CV */
-  --color-background: oklch(1 0 0); /* #ffffff */
-  --color-foreground: oklch(0.25 0.01 264); /* #374151 */
-  --color-card: oklch(0.98 0.02 142); /* #f0fdf4 */
-  --color-card-foreground: oklch(0.25 0.01 264); /* #374151 */
-  --color-popover: oklch(1 0 0); /* #ffffff */
-  --color-popover-foreground: oklch(0.25 0.01 264); /* #374151 */
-  --color-primary: oklch(0.45 0.15 142); /* #15803d */
-  --color-primary-foreground: oklch(1 0 0); /* #ffffff */
-  --color-secondary: oklch(0.75 0.18 110); /* #84cc16 */
-  --color-secondary-foreground: oklch(0.25 0.01 264); /* #374151 */
-  --color-muted: oklch(0.98 0.02 142); /* #f0fdf4 */
-  --color-muted-foreground: oklch(0.25 0.01 264); /* #374151 */
-  --color-accent: oklch(0.75 0.18 110); /* #84cc16 */
-  --color-accent-foreground: oklch(0.25 0.01 264); /* #374151 */
-  --color-destructive: oklch(0.55 0.22 15); /* #be123c */
-  --color-destructive-foreground: oklch(1 0 0); /* #ffffff */
-  --color-border: oklch(0.85 0.01 264); /* #d1d5db */
-  --color-input: oklch(0.98 0.005 264); /* #f9fafb */
-  --color-ring: oklch(0.65 0.15 180 / 0.5); /* focus ring */
-  --radius: 0.5rem;
+  /* Agent CV Brand Colors - Orange & Blue Theme */
+  --color-background: hsl(220 23% 95%);           /* Light blue-gray background */
+  --color-foreground: hsl(215 25% 27%);           /* Dark navy for main text */
+  --color-card: hsl(220 23% 98%);                 /* Slightly lighter card background */
+  --color-card-foreground: hsl(215 25% 27%);      /* Dark navy for card text */
+  --color-popover: hsl(220 23% 98%);              /* Light popover background */
+  --color-popover-foreground: hsl(215 25% 27%);   /* Dark navy popover text */
+  --color-primary: hsl(25 95% 53%);               /* Orange from robot */
+  --color-primary-foreground: hsl(0 0% 100%);     /* White text on orange */
+  --color-secondary: hsl(200 18% 46%);            /* Blue-gray from robot details */
+  --color-secondary-foreground: hsl(0 0% 100%);   /* White text on blue-gray */
+  --color-muted: hsl(200 23% 88%);                /* Muted blue-gray */
+  --color-muted-foreground: hsl(215 16% 47%);     /* Darker muted text */
+  --color-accent: hsl(195 100% 50%);              /* Bright blue from "CV" text */
+  --color-accent-foreground: hsl(0 0% 100%);      /* White text on accent */
+  --color-destructive: hsl(0 72% 51%);            /* Standard red for errors */
+  --color-destructive-foreground: hsl(0 0% 100%); /* White text on red */
+  --color-border: hsl(200 18% 80%);               /* Light border color */
+  --color-input: hsl(200 18% 80%);                /* Input border color */
+  --color-ring: hsl(25 95% 53%);                  /* Orange focus ring */
+  --radius: 0.5rem;                               /* Standard border radius */
 }
 
 @layer base {
@@ -50,26 +50,26 @@
   }
   
   .dark {
-    /* Dark mode variants for the green theme */
-    --color-background: oklch(0.08 0.01 264); /* Dark background */
-    --color-foreground: oklch(0.95 0.005 264); /* Light text */
-    --color-card: oklch(0.12 0.01 264); /* Dark card */
-    --color-card-foreground: oklch(0.95 0.005 264); /* Light text on cards */
-    --color-popover: oklch(0.08 0.01 264); /* Dark popover */
-    --color-popover-foreground: oklch(0.95 0.005 264); /* Light text in popovers */
-    --color-primary: oklch(0.55 0.15 142); /* Lighter green for dark mode */
-    --color-primary-foreground: oklch(0.08 0.01 264); /* Dark text on primary */
-    --color-secondary: oklch(0.65 0.18 110); /* Lighter accent green */
-    --color-secondary-foreground: oklch(0.08 0.01 264); /* Dark text on secondary */
-    --color-muted: oklch(0.15 0.01 264); /* Dark muted */
-    --color-muted-foreground: oklch(0.65 0.005 264); /* Muted text */
-    --color-accent: oklch(0.65 0.18 110); /* Lighter accent */
-    --color-accent-foreground: oklch(0.08 0.01 264); /* Dark text on accent */
-    --color-destructive: oklch(0.65 0.22 15); /* Lighter destructive */
-    --color-destructive-foreground: oklch(0.95 0.005 264); /* Light text on destructive */
-    --color-border: oklch(0.2 0.01 264); /* Dark border */
-    --color-input: oklch(0.12 0.01 264); /* Dark input */
-    --color-ring: oklch(0.55 0.15 142 / 0.5); /* Green focus ring */
+    /* Dark mode - Agent CV Brand Colors */
+    --color-background: hsl(220 25% 8%);            /* Dark blue-gray background */
+    --color-foreground: hsl(220 23% 95%);           /* Light blue-gray text */
+    --color-card: hsl(220 25% 12%);                 /* Dark card background */
+    --color-card-foreground: hsl(220 23% 95%);      /* Light text on cards */
+    --color-popover: hsl(220 25% 12%);              /* Dark popover background */
+    --color-popover-foreground: hsl(220 23% 95%);   /* Light popover text */
+    --color-primary: hsl(25 95% 53%);               /* Orange primary (same) */
+    --color-primary-foreground: hsl(220 25% 8%);    /* Dark text on orange */
+    --color-secondary: hsl(200 18% 46%);            /* Blue-gray secondary (same) */
+    --color-secondary-foreground: hsl(0 0% 100%);   /* White text on secondary */
+    --color-muted: hsl(220 25% 16%);                /* Dark muted background */
+    --color-muted-foreground: hsl(200 18% 65%);     /* Lighter muted text */
+    --color-accent: hsl(195 100% 50%);              /* Bright blue accent (same) */
+    --color-accent-foreground: hsl(220 25% 8%);     /* Dark text on accent */
+    --color-destructive: hsl(0 72% 51%);            /* Red destructive (same) */
+    --color-destructive-foreground: hsl(0 0% 100%); /* White text on red */
+    --color-border: hsl(220 25% 20%);               /* Dark border */
+    --color-input: hsl(220 25% 16%);                /* Dark input background */
+    --color-ring: hsl(25 95% 53%);                  /* Orange focus ring */
   }
   
   * {

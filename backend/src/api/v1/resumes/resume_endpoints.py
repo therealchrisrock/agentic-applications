@@ -3,29 +3,29 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ....shared.infrastructure.database import get_database_session
-from ....shared.infrastructure.schemas import (
+from src.shared.infrastructure.database import get_database_session
+from src.shared.infrastructure.schemas import (
     GeneratedResumeResponse,
     GeneratedResumeCreate,
     GeneratedResumeUpdate
 )
-from ....domains.resume.application.commands.resume_commands import (
+from src.domains.resume.application.commands.resume_commands import (
     GenerateResumeCommand,
     UpdateResumeCommand,
     DeleteResumeCommand,
     ExportResumeCommand
 )
-from ....domains.resume.application.queries.resume_queries import (
+from src.domains.resume.application.queries.resume_queries import (
     GetResumeByIdQuery,
     GetUserResumesQuery,
     SearchResumesQuery
 )
-from ....domains.resume.application.handlers.resume_command_handler import ResumeCommandHandler
-from ....domains.resume.application.handlers.resume_query_handler import ResumeQueryHandler
-from ....domains.resume.infrastructure.repositories.sqlalchemy_resume_repository import SqlAlchemyResumeRepository
-from ....domains.template.infrastructure.repositories.sqlalchemy_template_repository import SqlAlchemyTemplateRepository
-from ....domains.resume.application.services.resume_generation_service import ResumeGenerationService
-from ....domains.resume.application.services.resume_export_service import ResumeExportService
+from src.domains.resume.application.handlers.resume_command_handler import ResumeCommandHandler
+from src.domains.resume.application.handlers.resume_query_handler import ResumeQueryHandler
+from src.domains.resume.infrastructure.repositories.sqlalchemy_resume_repository import SqlAlchemyResumeRepository
+from src.domains.template.infrastructure.repositories.sqlalchemy_template_repository import SqlAlchemyTemplateRepository
+from src.domains.resume.application.services.resume_generation_service import ResumeGenerationService
+from src.domains.resume.application.services.resume_export_service import ResumeExportService
 
 
 router = APIRouter()
@@ -138,7 +138,7 @@ async def get_user_resumes(
     """Get all resumes for a user."""
     _, query_handler = handlers
     
-    from ....domains.resume.domain.resume_aggregate import ResumeStatus
+    from src.domains.resume.domain.resume_aggregate import ResumeStatus
     status_enum = None
     if status_filter:
         try:
@@ -151,7 +151,7 @@ async def get_user_resumes(
     
     if status_enum:
         # Use specific status query if filter provided
-        from ....domains.resume.application.queries.resume_queries import GetResumesByStatusQuery
+        from src.domains.resume.application.queries.resume_queries import GetResumesByStatusQuery
         query = GetResumesByStatusQuery(
             user_id=user_id,
             status=status_enum.value if status_enum else None,
@@ -293,7 +293,7 @@ async def search_resumes(
     """Search resumes for a user."""
     _, query_handler = handlers
     
-    from ....domains.resume.domain.resume_aggregate import ResumeStatus
+    from src.domains.resume.domain.resume_aggregate import ResumeStatus
     status_enum = None
     if status_filter:
         try:

@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import List, Optional
 import logging
+import pandas as pd
 from jobspy import scrape_jobs
 
 from ...domain.job_aggregate import JobAggregate, JobLocation, JobSalary
@@ -14,6 +15,13 @@ class JobSearchService:
     
     def __init__(self):
         self.supported_sites = ['indeed', 'linkedin', 'glassdoor', 'monster']
+    
+    def _safe_get(self, row, key: str, default=None):
+        """Safely get a value from a pandas row, handling NaN values"""
+        value = row.get(key, default)
+        if pd.isna(value):
+            return default
+        return value
     
     async def search_jobs(self, search_request: JobSearchRequestDTO) -> JobSearchResponseDTO:
         """Search for jobs using JobSpy library"""
@@ -101,32 +109,32 @@ class JobSearchService:
     def _convert_to_job_aggregate(self, row) -> JobAggregate:
         """Convert JobSpy DataFrame row to JobAggregate"""
         # Parse location
-        location_str = str(row.get('location', ''))
-        location_parts = location_str.split(', ') if location_str else []
+        location_str = self._safe_get(row, 'location', '')
+        location_parts = str(location_str).split(', ') if location_str else []
         
         if len(location_parts) >= 2:
             city = location_parts[0]
             state = location_parts[1] if len(location_parts) > 1 else None
         else:
-            city = location_str or "Unknown"
+            city = str(location_str) or "Unknown"
             state = None
             
         location = JobLocation(city=city, state=state)
         
         # Parse salary if available
         salary = None
-        min_amount = row.get('min_amount')
-        max_amount = row.get('max_amount')
+        min_amount = self._safe_get(row, 'min_amount')
+        max_amount = self._safe_get(row, 'max_amount')
         
         if min_amount is not None or max_amount is not None:
             salary = JobSalary(
                 min_salary=float(min_amount) if min_amount else None,
                 max_salary=float(max_amount) if max_amount else None,
-                interval=row.get('interval', 'yearly')
+                interval=self._safe_get(row, 'interval', 'yearly')
             )
         
         # Parse date posted
-        date_posted = row.get('date_posted')
+        date_posted = self._safe_get(row, 'date_posted')
         if isinstance(date_posted, str):
             try:
                 date_posted = datetime.fromisoformat(date_posted.replace('Z', '+00:00'))
@@ -136,16 +144,16 @@ class JobSearchService:
             date_posted = datetime.now()
         
         return JobAggregate.create_from_external(
-            title=str(row.get('title', 'Unknown Title')),
-            company=str(row.get('company', 'Unknown Company')),
+            title=str(self._safe_get(row, 'title', 'Unknown Title')),
+            company=str(self._safe_get(row, 'company', 'Unknown Company')),
             location=location,
-            description=str(row.get('description', '')),
-            source=str(row.get('site', 'indeed')),
-            external_url=str(row.get('job_url', '')),
+            description=str(self._safe_get(row, 'description', '')),
+            source=str(self._safe_get(row, 'site', 'indeed')),
+            external_url=str(self._safe_get(row, 'job_url', '')),
             date_posted=date_posted,
-            job_type=str(row.get('job_type', '')).replace('_', ' ').title() if row.get('job_type') else None,
+            job_type=str(self._safe_get(row, 'job_type', '')).replace('_', ' ').title() if self._safe_get(row, 'job_type') else None,
             salary=salary,
-            is_remote=bool(row.get('is_remote', False))
+            is_remote=bool(self._safe_get(row, 'is_remote', False))
         )
     
     def _convert_to_dto(self, job_aggregate: JobAggregate) -> JobDTO:

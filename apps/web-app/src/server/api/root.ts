@@ -1,6 +1,7 @@
 import { dashboardRouter } from "~/server/api/routers/dashboard";
 import { profileRouter } from "~/server/api/routers/profile";
 import { templateRouter } from "~/server/api/routers/template";
+import { resumeRouter } from "~/server/api/routers/resume";
 import { createCallerFactory, createTRPCRouter } from "~/server/api/trpc";
 
 /**
@@ -12,6 +13,7 @@ export const appRouter = createTRPCRouter({
   dashboard: dashboardRouter,
   profile: profileRouter,
   template: templateRouter,
+  resume: resumeRouter,
 });
 
 // export type definition of API

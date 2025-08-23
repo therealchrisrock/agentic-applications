@@ -1,7 +1,7 @@
 """Create profile command."""
 
 from dataclasses import dataclass
-from ....shared.application.base_command import BaseCommand
+from src.shared.application.base_command import BaseCommand
 from ..dtos.profile_dto import PersonalInfoDto
 
 

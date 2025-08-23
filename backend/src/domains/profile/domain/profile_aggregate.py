@@ -5,10 +5,10 @@ from datetime import datetime
 from typing import Optional, List
 from uuid import UUID
 
-from ....shared.domain.base_aggregate_root import BaseAggregateRoot
-from ....shared.domain.value_object import ValueObject
-from ....shared.domain.domain_event import DomainEvent
-from ....shared.domain.exceptions import ValidationException, BusinessRuleException
+from src.shared.domain.base_aggregate_root import BaseAggregateRoot
+from src.shared.domain.value_object import ValueObject
+from src.shared.domain.domain_event import DomainEvent
+from src.shared.domain.exceptions import ValidationException, BusinessRuleException
 
 
 @dataclass(frozen=True)
@@ -180,6 +180,12 @@ class UserProfile(BaseAggregateRoot):
         certifications: Optional[List[Certification]] = None,
         completion_percentage: int = 0,
         is_completed: bool = False,
+        # Original resume metadata
+        original_resume_url: Optional[str] = None,
+        original_resume_filename: Optional[str] = None,
+        original_resume_size: Optional[int] = None,
+        original_resume_type: Optional[str] = None,
+        resume_uploaded_at: Optional[datetime] = None,
         created_at: Optional[datetime] = None,
         version: int = 0
     ) -> None:
@@ -192,6 +198,12 @@ class UserProfile(BaseAggregateRoot):
         self._certifications = certifications or []
         self._completion_percentage = completion_percentage
         self._is_completed = is_completed
+        # Original resume metadata
+        self._original_resume_url = original_resume_url
+        self._original_resume_filename = original_resume_filename
+        self._original_resume_size = original_resume_size
+        self._original_resume_type = original_resume_type
+        self._resume_uploaded_at = resume_uploaded_at
         self._created_at = created_at or datetime.utcnow()
     
     @classmethod
@@ -239,6 +251,11 @@ class UserProfile(BaseAggregateRoot):
         is_completed: bool,
         created_at: datetime,
         updated_at: datetime,
+        original_resume_url: Optional[str] = None,
+        original_resume_filename: Optional[str] = None,
+        original_resume_size: Optional[int] = None,
+        original_resume_type: Optional[str] = None,
+        resume_uploaded_at: Optional[datetime] = None,
         version: int = 0
     ) -> "UserProfile":
         """Recreate profile from persistence layer."""
@@ -253,6 +270,11 @@ class UserProfile(BaseAggregateRoot):
             certifications=certifications,
             completion_percentage=completion_percentage,
             is_completed=is_completed,
+            original_resume_url=original_resume_url,
+            original_resume_filename=original_resume_filename,
+            original_resume_size=original_resume_size,
+            original_resume_type=original_resume_type,
+            resume_uploaded_at=resume_uploaded_at,
             created_at=created_at,
             version=version
         )
@@ -305,6 +327,31 @@ class UserProfile(BaseAggregateRoot):
         """Check if profile is completed (80%+ completion)."""
         return self._is_completed
     
+    @property
+    def original_resume_url(self) -> Optional[str]:
+        """Get original resume URL."""
+        return self._original_resume_url
+    
+    @property
+    def original_resume_filename(self) -> Optional[str]:
+        """Get original resume filename."""
+        return self._original_resume_filename
+    
+    @property
+    def original_resume_size(self) -> Optional[int]:
+        """Get original resume size."""
+        return self._original_resume_size
+    
+    @property
+    def original_resume_type(self) -> Optional[str]:
+        """Get original resume type."""
+        return self._original_resume_type
+    
+    @property
+    def resume_uploaded_at(self) -> Optional[datetime]:
+        """Get resume upload timestamp."""
+        return self._resume_uploaded_at
+    
     def update_personal_info(self, personal_info: PersonalInfo) -> None:
         """Update personal information.
         
@@ -317,6 +364,30 @@ class UserProfile(BaseAggregateRoot):
         self.update_timestamp()
         
         self._raise_update_event(old_completion)
+    
+    def update_resume_metadata(
+        self,
+        resume_url: str,
+        filename: str,
+        size: int,
+        file_type: str,
+        uploaded_at: Optional[datetime] = None
+    ) -> None:
+        """Update original resume metadata.
+        
+        Args:
+            resume_url: URL to the stored resume file
+            filename: Original filename
+            size: File size in bytes
+            file_type: MIME type of the file
+            uploaded_at: When the resume was uploaded
+        """
+        self._original_resume_url = resume_url
+        self._original_resume_filename = filename
+        self._original_resume_size = size
+        self._original_resume_type = file_type
+        self._resume_uploaded_at = uploaded_at or datetime.utcnow()
+        self.update_timestamp()
     
     def add_education(self, education: Education) -> None:
         """Add education entry.

@@ -3,8 +3,9 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ....shared.infrastructure.database import get_database_session
-from ....shared.infrastructure.schemas import (
+from src.shared.infrastructure.database import get_database_session
+from .ocr_endpoints import router as ocr_router
+from src.shared.infrastructure.schemas import (
     UserProfileResponse,
     UserProfileCreate,
     UserProfileUpdate,
@@ -14,7 +15,7 @@ from ....shared.infrastructure.schemas import (
     SkillResponse,
     CertificationResponse
 )
-from ....domains.profile.infrastructure.repositories.sqlalchemy_profile_repository import SqlAlchemyProfileRepository
+from src.domains.profile.infrastructure.repositories.sqlalchemy_profile_repository import SqlAlchemyProfileRepository
 
 
 router = APIRouter()
@@ -31,7 +32,7 @@ async def create_profile(
     repository: SqlAlchemyProfileRepository = Depends(get_profile_repository)
 ):
     """Create a new user profile."""
-    from ....domains.profile.domain.profile_aggregate import UserProfile, PersonalInfo
+    from src.domains.profile.domain.profile_aggregate import UserProfile, PersonalInfo
     
     # Create personal info from request
     personal_info = PersonalInfo(
@@ -233,7 +234,7 @@ async def update_profile(
     # Update profile using domain methods
     # This would require implementing update methods in the domain
     # For now, we'll create a new personal info object
-    from ....domains.profile.domain.profile_aggregate import PersonalInfo
+    from src.domains.profile.domain.profile_aggregate import PersonalInfo
     
     updated_personal_info = PersonalInfo(
         full_name=request.fullName if request.fullName is not None else profile.personal_info.full_name,
@@ -285,3 +286,7 @@ async def delete_profile(
     await repository.delete(profile_id)
     
     return {"success": True, "message": "Profile deleted successfully"}
+
+
+# Include OCR endpoints as subrouter
+router.include_router(ocr_router, prefix="/ocr", tags=["ocr"])

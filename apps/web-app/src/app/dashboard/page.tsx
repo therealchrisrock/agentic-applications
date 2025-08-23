@@ -96,9 +96,11 @@ export default function DashboardPage() {
                 Templates
               </Button>
             </Link>
-            <Button variant="ghost" size="sm">
-              Job Tracker
-            </Button>
+            <Link href="/jobs">
+              <Button variant="ghost" size="sm">
+                Jobs
+              </Button>
+            </Link>
             <Avatar className="w-8 h-8">
               <AvatarImage src="/professional-headshot.png" />
               <AvatarFallback className="bg-primary text-primary-foreground">

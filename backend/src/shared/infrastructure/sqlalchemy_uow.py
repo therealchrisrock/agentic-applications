@@ -95,29 +95,29 @@ class SQLAlchemyUnitOfWork(BaseUnitOfWork):
         return self
     
     async def __aexit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
-        \"\"\"Exit the unit of work context.
+        """Exit the unit of work context.
         
         Automatically rolls back on exception, commits otherwise.
-        \"\"\"
-        if exc_type:
-            await self.rollback()
-            logger.warning(f"Rolled back unit of work due to exception: {exc_val}")
-        else:
-            try:
-                await self.commit()
-            except Exception:
+        """
+        try:
+            if exc_type:
                 await self.rollback()
-                raise
+                logger.warning(f"Rolled back unit of work due to exception: {exc_val}")
+            else:
+                await self.commit()
+        except Exception:
+            await self.rollback()
+            raise
         finally:
             await self._session.close()
             self._session = None
             logger.debug("Closed unit of work")
     
     async def commit(self) -> None:
-        \"\"\"Commit the transaction and dispatch domain events.
+        """Commit the transaction and dispatch domain events.
         
         Events are only dispatched after successful database commit.
-        \"\"\"
+        """
         try:
             # Flush changes to database
             await self._session.flush()
@@ -153,7 +153,7 @@ class SQLAlchemyUnitOfWork(BaseUnitOfWork):
             raise
     
     async def rollback(self) -> None:
-        \"\"\"Rollback the transaction.\"\"\"
+        """Rollback the transaction."""
         if self._session:
             await self._session.rollback()
             
@@ -171,7 +171,7 @@ async def create_unit_of_work(
     database_url: str,
     event_dispatcher: Optional[EventDispatcher] = None
 ) -> SQLAlchemyUnitOfWork:
-    \"\"\"Create a unit of work with database connection.
+    """Create a unit of work with database connection.
     
     Args:
         database_url: Database connection URL
@@ -179,7 +179,7 @@ async def create_unit_of_work(
         
     Yields:
         Configured unit of work
-    \"\"\"
+    """
     engine = create_async_engine(database_url, echo=False)
     session_factory = async_sessionmaker(engine, expire_on_commit=False)
     

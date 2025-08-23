@@ -18,8 +18,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Agentic Resume Builder API",
-    description="FastAPI backend for AI-powered resume builder with DDD architecture",
+    title="Agent CV API",
+    description="FastAPI backend for AI-powered career acceleration platform with job analysis, CV optimization, personal microsites, and career intelligence",
     version="0.1.0",
     docs_url="/docs",
     redoc_url="/redoc",
