@@ -4,28 +4,6 @@ from pydantic import BaseModel, ConfigDict
 from typing import Optional, List
 
 
-class PostBase(BaseModel):
-    """Base schema with common fields."""
-    None
-    name: str
-    None
-    None
-    createdById: str
-
-
-class PostCreate(PostBase):
-    """Schema for creating new records."""
-    pass
-
-
-class PostResponse(PostBase):
-    """Schema for API responses."""
-    model_config = ConfigDict(from_attributes=True)
-
-    id: int
-    createdAt: datetime
-    updatedAt: datetime
-
 class AccountBase(BaseModel):
     """Base schema with common fields."""
     None
@@ -80,9 +58,9 @@ class UserBase(BaseModel):
     email: Optional[str] = None
     emailVerified: Optional[datetime] = None
     image: Optional[str] = None
+    password: Optional[str] = None
     accounts: List[str]
     sessions: List[str]
-    posts: List[str]
     profile: Optional[str] = None
     generatedResumes: List[str]
 

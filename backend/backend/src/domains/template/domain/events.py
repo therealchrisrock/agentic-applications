@@ -2,7 +2,7 @@
 Template Domain Events
 """
 from datetime import datetime
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from backend.src.shared.domain.base_domain_event import BaseDomainEvent
 
@@ -14,7 +14,7 @@ class TemplateCreatedEvent(BaseDomainEvent):
     name: str
     category: str
     is_public: bool
-    occurred_at: datetime = datetime.utcnow()
+    occurred_at: datetime = field(default_factory=datetime.utcnow)
 
     @property
     def event_type(self) -> str:
@@ -28,7 +28,7 @@ class TemplateUpdatedEvent(BaseDomainEvent):
     old_name: str
     new_name: str
     updated_at: datetime
-    occurred_at: datetime = datetime.utcnow()
+    occurred_at: datetime = field(default_factory=datetime.utcnow)
 
     @property
     def event_type(self) -> str:
@@ -40,7 +40,7 @@ class TemplateUsedEvent(BaseDomainEvent):
     """Event fired when a template is used to generate a resume"""
     aggregate_id: str
     usage_count: int
-    occurred_at: datetime = datetime.utcnow()
+    occurred_at: datetime = field(default_factory=datetime.utcnow)
 
     @property
     def event_type(self) -> str:
@@ -52,7 +52,7 @@ class TemplateDeactivatedEvent(BaseDomainEvent):
     """Event fired when a template is deactivated"""
     aggregate_id: str
     deactivated_at: datetime
-    occurred_at: datetime = datetime.utcnow()
+    occurred_at: datetime = field(default_factory=datetime.utcnow)
 
     @property
     def event_type(self) -> str:

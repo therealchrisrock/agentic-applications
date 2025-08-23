@@ -26,7 +26,11 @@ class BlockStyles:
     line_height: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
-        return {k.replace('_', ''): v for k, v in self.__dict__.items() if v is not None}
+        def snake_to_camel(snake_str: str) -> str:
+            components = snake_str.split('_')
+            return components[0] + ''.join(word.capitalize() for word in components[1:])
+        
+        return {snake_to_camel(k): v for k, v in self.__dict__.items() if v is not None}
 
 
 @dataclass(frozen=True)
@@ -82,7 +86,11 @@ class GlobalStyles:
     section_spacing: str
 
     def to_dict(self) -> Dict[str, Any]:
-        return {k.replace('_', ''): v for k, v in self.__dict__.items()}
+        def snake_to_camel(snake_str: str) -> str:
+            components = snake_str.split('_')
+            return components[0] + ''.join(word.capitalize() for word in components[1:])
+        
+        return {snake_to_camel(k): v for k, v in self.__dict__.items()}
 
 
 class ResumeTemplate(BaseAggregateRoot):
@@ -147,6 +155,56 @@ class ResumeTemplate(BaseAggregateRoot):
             category=category,
             is_public=is_public
         ))
+        
+        return template
+
+    @classmethod
+    def from_persistence(
+        cls,
+        id: str,
+        name: str,
+        description: str,
+        category: str,
+        blocks_data: List[Dict[str, Any]],
+        global_styles: GlobalStyles,
+        is_public: bool,
+        is_active: bool,
+        preview_image_url: Optional[str],
+        usage_count: int,
+        created_at: datetime,
+        updated_at: datetime
+    ) -> "ResumeTemplate":
+        """Recreate template from persistence layer."""
+        # Convert blocks data to Block objects
+        blocks = []
+        for block_data in blocks_data:
+            styles = BlockStyles(**block_data.get('styles', {}))
+            block = Block(
+                id=block_data['id'],
+                type=block_data['type'],
+                content=block_data['content'],
+                styles=styles,
+                metadata=block_data.get('metadata')
+            )
+            blocks.append(block)
+        
+        template = cls(
+            id=id,
+            name=name,
+            description=description,
+            category=category,
+            blocks=blocks,
+            global_styles=global_styles,
+            is_public=is_public,
+            is_active=is_active,
+            preview_image_url=preview_image_url,
+            usage_count=usage_count,
+            created_at=created_at,
+            updated_at=updated_at
+        )
+        
+        # Don't emit domain events when loading from persistence
+        template.clear_domain_events()
         
         return template
 

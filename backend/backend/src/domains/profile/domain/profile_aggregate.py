@@ -225,6 +225,46 @@ class UserProfile(BaseAggregateRoot):
         
         return profile
     
+    @classmethod
+    def from_persistence(
+        cls,
+        id: str,
+        user_id: str,
+        personal_info: "PersonalInfo",
+        education: List["Education"],
+        work_experience: List["WorkExperience"],
+        skills: List["Skill"],
+        certifications: List["Certification"],
+        completion_percentage: int,
+        is_completed: bool,
+        created_at: datetime,
+        updated_at: datetime,
+        version: int = 0
+    ) -> "UserProfile":
+        """Recreate profile from persistence layer."""
+        from uuid import UUID
+        profile = cls(
+            profile_id=UUID(id) if isinstance(id, str) else id,
+            user_id=user_id,
+            personal_info=personal_info,
+            education=education,
+            work_experience=work_experience,
+            skills=skills,
+            certifications=certifications,
+            completion_percentage=completion_percentage,
+            is_completed=is_completed,
+            created_at=created_at,
+            version=version
+        )
+        
+        # Set updated_at (this would need to be added to the aggregate)
+        profile._updated_at = updated_at
+        
+        # Don't emit domain events when loading from persistence
+        profile.clear_domain_events()
+        
+        return profile
+    
     @property
     def user_id(self) -> str:
         """Get the user ID this profile belongs to."""

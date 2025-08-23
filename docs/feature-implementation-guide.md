@@ -22,10 +22,10 @@ Enable users to create and manage their professional profile data, providing the
 
 #### 1.1 Database Schema & Types
 **Backend Tasks:**
-- [ ] Extend Prisma schema with UserProfile model
-- [ ] Create and run database migration
-- [ ] Generate updated TypeScript types
-- [ ] Create SQLAlchemy UserProfile model in backend
+- [x] Extend Prisma schema with UserProfile model ✅
+- [x] Create and run database migration ✅
+- [x] Generate updated TypeScript types ✅
+- [x] Create SQLAlchemy UserProfile model in backend ✅
 
 **Web App Tasks:**
 - [ ] Update tRPC schema with profile types
@@ -38,11 +38,11 @@ Enable users to create and manage their professional profile data, providing the
 
 #### 1.2 Backend Profile Domain
 **Tasks:**
-- [ ] Implement UserProfile aggregate root with domain events
-- [ ] Create ProfileRepository with CRUD operations
-- [ ] Build CreateProfile and UpdateProfile commands
-- [ ] Implement GetProfile query handler
-- [ ] Add profile-related API endpoints
+- [x] Implement UserProfile aggregate root with domain events ✅
+- [x] Create ProfileRepository with CRUD operations ✅
+- [x] Build CreateProfile and UpdateProfile commands ✅
+- [x] Implement GetProfile query handler ✅
+- [x] Add profile-related API endpoints ✅
 
 **Domain Events:**
 - `ProfileCreated`
@@ -111,10 +111,10 @@ Create a template management system with prebuilt resume templates that users ca
 
 #### 2.1 Template Database & Models
 **Backend Tasks:**
-- [ ] Add ResumeTemplate model to Prisma schema
-- [ ] Create template migration with sample data
-- [ ] Build Template aggregate root with block structure
-- [ ] Implement TemplateRepository with filtering/search
+- [x] Add ResumeTemplate model to Prisma schema ✅
+- [x] Create template migration with sample data ✅
+- [x] Build Template aggregate root with block structure ✅
+- [x] Implement TemplateRepository with filtering/search ✅
 
 **Template Structure:**
 ```typescript
@@ -215,8 +215,8 @@ Enable users to generate their first resume by combining their profile data with
 
 #### 3.1 Resume Generation Backend
 **Tasks:**
-- [ ] Create GeneratedResume aggregate root
-- [ ] Build ResumeRepository with CRUD operations
+- [x] Create GeneratedResume aggregate root ✅
+- [x] Build ResumeRepository with CRUD operations ✅
 - [ ] Implement GenerateResume command handler
 - [ ] Create data mapping service (Profile → Template blocks)
 - [ ] Add resume versioning and metadata tracking

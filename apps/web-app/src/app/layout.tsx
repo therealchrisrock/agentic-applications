@@ -23,6 +23,7 @@ export default function RootLayout({
     <html lang="en" className={`${geist.variable}`}>
       <body>
         <TRPCReactProvider>{children}</TRPCReactProvider>
+        <script src="/extension-auth.js" defer />
       </body>
     </html>
   );

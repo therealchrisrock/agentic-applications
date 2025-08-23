@@ -1,6 +1,34 @@
-# Create T3 App
+# Resume Builder Web App
 
 This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+
+## Development Setup
+
+### Application Structure
+
+This application uses Next.js App Router with route groups to organize content:
+
+- **Marketing pages**: `/` (landing page), `/about`, `/pricing` - served at root level
+- **Application pages**: `/dashboard`, `/templates`, `/builder`, `/profile` - internally routed to `(app)` route group
+
+### Running the Development Server
+
+```bash
+pnpm dev
+```
+
+The application will be available at `http://localhost:3000`:
+- Marketing: `http://localhost:3000/`
+- Dashboard: `http://localhost:3000/dashboard`
+- Templates: `http://localhost:3000/templates`
+- Builder: `http://localhost:3000/builder`
+- Profile: `http://localhost:3000/profile`
+
+### Authentication Flow
+
+1. Users sign in from any page on the site
+2. After authentication, they're redirected to `/dashboard`
+3. All functionality is available under the same domain
 
 ## What's next? How do I make an app with this?
 

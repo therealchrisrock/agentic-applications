@@ -1,23 +1,25 @@
 from fastapi import APIRouter
 
-from .ai.personalization import router as personalization_router
-from .ai.generation import router as generation_router
-from .ai.analysis import router as analysis_router
-from .resumes.resumes import router as resumes_router
-from .templates.templates import router as templates_router
-from .jobs.jobs import router as jobs_router
+from .auth.auth import router as auth_router
+from .templates.template_endpoints import router as templates_router
+from .profiles.profile_endpoints import router as profiles_router
+from .resumes.resume_endpoints import router as resumes_router
 
 api_v1_router = APIRouter()
 
-api_v1_router.include_router(
-    personalization_router, prefix="/ai/personalization", tags=["AI Personalization"]
-)
-api_v1_router.include_router(
-    generation_router, prefix="/ai/generation", tags=["AI Generation"]
-)
-api_v1_router.include_router(
-    analysis_router, prefix="/ai/analysis", tags=["AI Analysis"]
-)
-api_v1_router.include_router(resumes_router, prefix="/resumes", tags=["Resumes"])
+# Authentication endpoints
+api_v1_router.include_router(auth_router, prefix="/auth", tags=["Authentication"])
+
+# Template endpoints
 api_v1_router.include_router(templates_router, prefix="/templates", tags=["Templates"])
-api_v1_router.include_router(jobs_router, prefix="/jobs", tags=["Jobs"])
+
+# Profile endpoints
+api_v1_router.include_router(profiles_router, prefix="/profiles", tags=["Profiles"])
+
+# Resume endpoints
+api_v1_router.include_router(resumes_router, prefix="/resumes", tags=["Resumes"])
+
+# Health check
+@api_v1_router.get("/health")
+async def health_check():
+    return {"status": "healthy", "message": "Infrastructure layer operational"}

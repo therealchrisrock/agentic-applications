@@ -24,9 +24,12 @@ class Settings(BaseSettings):
     debug: bool = Field(False, env="DEBUG")
     cors_origins: str = Field("*", env="CORS_ORIGINS")
 
-    class Config:
-        env_file = ".env"
-        case_sensitive = False
+    model_config = {"env_file": ".env", "case_sensitive": False, "extra": "ignore"}
 
 
 settings = Settings()
+
+
+def get_settings() -> Settings:
+    """Get application settings."""
+    return settings

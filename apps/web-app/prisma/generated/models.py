@@ -9,18 +9,6 @@ class Base(DeclarativeBase):
     pass
 
 
-class Post(Base):
-    __tablename__ = "post"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    name: Mapped[str] = mapped_column(String, nullable=False)
-    createdAt: Mapped[datetime] = mapped_column(DateTime, nullable=False)
-    updatedAt: Mapped[datetime] = mapped_column(DateTime, nullable=False)
-    createdBy: Mapped[Optional["User"]] = relationship()
-    createdById: Mapped[str] = mapped_column(String, nullable=False)
-
-    __table_args__ = (Index("idx_post_name", name),)
-
 class Account(Base):
     __tablename__ = "account"
 
@@ -56,9 +44,9 @@ class User(Base):
     email: Mapped[Optional[str]] = mapped_column(String, unique=True)
     emailVerified: Mapped[Optional[datetime]] = mapped_column(DateTime)
     image: Mapped[Optional[str]] = mapped_column(String)
+    password: Mapped[Optional[str]] = mapped_column(String)
     accounts: Mapped[str] = mapped_column(String, nullable=False)
     sessions: Mapped[str] = mapped_column(String, nullable=False)
-    posts: Mapped[str] = mapped_column(String, nullable=False)
     profile: Mapped[Optional[str]] = mapped_column(String)
     generatedResumes: Mapped[str] = mapped_column(String, nullable=False)
 
