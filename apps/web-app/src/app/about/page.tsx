@@ -16,18 +16,18 @@ export default function AboutPage() {
 
         <div className="text-center">
           <h1 className="text-5xl font-extrabold tracking-tight sm:text-[5rem] mb-8">
-            About <span className="text-[hsl(280,100%,70%)]">ResumeGen</span>
+            About <span className="text-[hsl(280,100%,70%)]">Agent CV</span>
           </h1>
           
           <div className="text-left space-y-6 text-lg text-white/90 max-w-3xl">
             <p>
-              ResumeGen is an AI-powered resume builder designed to help job seekers create 
-              professional, tailored resumes that stand out in today's competitive job market.
+              Agent CV is an AI-powered CV builder designed to help job seekers create 
+              professional, tailored CVs that stand out in today's competitive job market.
             </p>
             
             <p>
               Our platform combines the power of artificial intelligence with professional 
-              design templates to ensure your resume not only looks great but also passes 
+              design templates to ensure your CV not only looks great but also passes 
               through Applicant Tracking Systems (ATS) used by most employers.
             </p>
             
@@ -40,7 +40,7 @@ export default function AboutPage() {
                 <span className="text-[hsl(280,100%,70%)] text-xl">•</span>
                 <div>
                   <strong className="text-white">AI-Powered Personalization:</strong> Our AI analyzes 
-                  job descriptions and tailors your resume content to match specific roles.
+                  job descriptions and tailors your CV content to match specific roles.
                 </div>
               </li>
               <li className="flex items-start gap-3">

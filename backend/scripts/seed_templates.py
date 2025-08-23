@@ -148,7 +148,7 @@ class TemplateSeeder:
                 },
                 {
                     'id': 'experience-content',
-                    'type': 'column',
+                    'type': 'list',
                     'content': '{{work_experience}}',
                     'styles': {
                         'fontSize': '14px',
@@ -173,7 +173,7 @@ class TemplateSeeder:
                 },
                 {
                     'id': 'education-content',
-                    'type': 'column',
+                    'type': 'list',
                     'content': '{{education}}',
                     'styles': {
                         'fontSize': '14px',
@@ -184,12 +184,14 @@ class TemplateSeeder:
                 }
             ],
             'global_styles': {
-                'fontFamily': 'Arial, sans-serif',
-                'color': '#333',
-                'backgroundColor': '#fff',
-                'padding': '40px',
-                'maxWidth': '800px',
-                'margin': '0 auto'
+                'font_family': 'Arial, sans-serif',
+                'primary_color': '#0066cc',
+                'secondary_color': '#666666',
+                'background_color': '#ffffff',
+                'text_color': '#333333',
+                'heading_color': '#000000',
+                'page_margins': '40px',
+                'section_spacing': '20px'
             },
             'is_public': True,
             'preview_image_url': None
@@ -230,7 +232,7 @@ class TemplateSeeder:
                 },
                 {
                     'id': 'contact-1',
-                    'type': 'column',
+                    'type': 'list',
                     'content': [
                         '{{personal_info.email}}',
                         '{{personal_info.phone}}',
@@ -307,7 +309,7 @@ class TemplateSeeder:
                 },
                 {
                     'id': 'experience-content',
-                    'type': 'column',
+                    'type': 'list',
                     'content': '{{work_experience}}',
                     'styles': {
                         'fontSize': '14px',
@@ -318,13 +320,14 @@ class TemplateSeeder:
                 }
             ],
             'global_styles': {
-                'fontFamily': "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
-                'color': '#2c3e50',
-                'backgroundColor': '#fff',
-                'padding': '50px',
-                'maxWidth': '850px',
-                'margin': '0 auto',
-                'lineHeight': '1.6'
+                'font_family': "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+                'primary_color': '#e74c3c',
+                'secondary_color': '#7f8c8d',
+                'background_color': '#ffffff',
+                'text_color': '#2c3e50',
+                'heading_color': '#2c3e50',
+                'page_margins': '50px',
+                'section_spacing': '32px'
             },
             'is_public': True,
             'preview_image_url': None
@@ -439,7 +442,7 @@ class TemplateSeeder:
                 },
                 {
                     'id': 'skills-grid',
-                    'type': 'column',
+                    'type': 'list',
                     'content': '{{skills.technical}}',
                     'styles': {
                         'display': 'grid',
@@ -453,12 +456,14 @@ class TemplateSeeder:
                 }
             ],
             'global_styles': {
-                'fontFamily': "'Helvetica Neue', Helvetica, Arial, sans-serif",
-                'color': '#333',
-                'backgroundColor': '#fafafa',
-                'padding': '60px',
-                'maxWidth': '700px',
-                'margin': '0 auto'
+                'font_family': "'Helvetica Neue', Helvetica, Arial, sans-serif",
+                'primary_color': '#ff6b6b',
+                'secondary_color': '#888888',
+                'background_color': '#fafafa',
+                'text_color': '#333333',
+                'heading_color': '#000000',
+                'page_margins': '60px',
+                'section_spacing': '32px'
             },
             'is_public': True,
             'preview_image_url': None
@@ -550,7 +555,7 @@ class TemplateSeeder:
                 },
                 {
                     'id': 'education-content',
-                    'type': 'column',
+                    'type': 'list',
                     'content': '{{education}}',
                     'styles': {
                         'fontSize': '12px',
@@ -590,13 +595,14 @@ class TemplateSeeder:
                 }
             ],
             'global_styles': {
-                'fontFamily': "'Times New Roman', Times, serif",
-                'color': '#000',
-                'backgroundColor': '#fff',
-                'padding': '1in',
-                'maxWidth': '8.5in',
-                'margin': '0 auto',
-                'lineHeight': '1.5'
+                'font_family': "'Times New Roman', Times, serif",
+                'primary_color': '#000000',
+                'secondary_color': '#333333',
+                'background_color': '#ffffff',
+                'text_color': '#000000',
+                'heading_color': '#000000',
+                'page_margins': '1in',
+                'section_spacing': '24px'
             },
             'is_public': True,
             'preview_image_url': None
@@ -635,7 +641,7 @@ class TemplateSeeder:
                 },
                 {
                     'id': 'contact-bar',
-                    'type': 'column',
+                    'type': 'list',
                     'content': [
                         '📧 {{personal_info.email}}',
                         '📱 {{personal_info.phone}}',
@@ -694,7 +700,7 @@ class TemplateSeeder:
                 },
                 {
                     'id': 'metrics-grid',
-                    'type': 'column',
+                    'type': 'list',
                     'content': [
                         '📊 Improved operational efficiency by 35%',
                         '💰 Identified $1.2M in cost savings',
@@ -740,12 +746,14 @@ class TemplateSeeder:
                 }
             ],
             'global_styles': {
-                'fontFamily': "'Calibri', 'Segoe UI', sans-serif",
-                'color': '#333',
-                'backgroundColor': '#fff',
-                'padding': '40px',
-                'maxWidth': '850px',
-                'margin': '0 auto'
+                'font_family': "'Calibri', 'Segoe UI', sans-serif",
+                'primary_color': '#1a5490',
+                'secondary_color': '#666666',
+                'background_color': '#ffffff',
+                'text_color': '#333333',
+                'heading_color': '#1a5490',
+                'page_margins': '40px',
+                'section_spacing': '24px'
             },
             'is_public': True,
             'preview_image_url': None
@@ -777,17 +785,61 @@ class TemplateSeeder:
                     # Create block objects
                     blocks = []
                     for block_data in template_data['blocks']:
-                        block_styles = BlockStyles(**block_data.get('styles', {}))
+                        # Convert camelCase style keys to snake_case for BlockStyles
+                        styles_data = block_data.get('styles', {})
+                        converted_styles = {}
+                        
+                        # Map common CSS properties to BlockStyles properties
+                        style_mapping = {
+                            'fontSize': 'font_size',
+                            'font_size': 'font_size',
+                            'fontWeight': 'font_weight',
+                            'font_weight': 'font_weight',
+                            'textAlign': 'text_align',
+                            'text_align': 'text_align',
+                            'lineHeight': 'line_height',
+                            'line_height': 'line_height',
+                            'color': 'color',
+                            'backgroundColor': 'background_color',
+                            'background_color': 'background_color',
+                            'padding': 'padding',
+                            'margin': 'margin',
+                            'marginBottom': 'margin',
+                            'marginTop': 'margin',
+                            'paddingBottom': 'padding',
+                            'paddingLeft': 'padding',
+                        }
+                        
+                        for key, value in styles_data.items():
+                            if key in style_mapping:
+                                mapped_key = style_mapping[key]
+                                # Special handling for margin/padding properties
+                                if key in ['marginBottom', 'marginTop', 'paddingBottom', 'paddingLeft']:
+                                    if key == 'marginBottom':
+                                        converted_styles[mapped_key] = f'0 0 {value} 0'
+                                    elif key == 'marginTop':
+                                        converted_styles[mapped_key] = f'{value} 0 0 0'
+                                    elif key == 'paddingBottom':
+                                        converted_styles[mapped_key] = f'0 0 {value} 0'
+                                    elif key == 'paddingLeft':
+                                        converted_styles[mapped_key] = f'0 0 0 {value}'
+                                elif mapped_key not in converted_styles:
+                                    converted_styles[mapped_key] = value
+                        
+                        block_styles = BlockStyles(**converted_styles)
+                        
+                        # Add placeholder_key to metadata if present
+                        metadata = block_data.get('metadata', {})
+                        if 'placeholder_key' in block_data:
+                            metadata['placeholder_key'] = block_data['placeholder_key']
+                        
                         block = Block(
                             id=block_data['id'],
                             type=block_data['type'],
                             content=block_data['content'],
                             styles=block_styles,
-                            metadata=block_data.get('metadata', {})
+                            metadata=metadata
                         )
-                        # Add placeholder_key if present
-                        if 'placeholder_key' in block_data:
-                            block.placeholder_key = block_data['placeholder_key']
                         blocks.append(block)
                     
                     # Create global styles

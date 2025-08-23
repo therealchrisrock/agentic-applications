@@ -1,6 +1,6 @@
-# Agentic Resume Builder
+# Agent CV
 
-An AI-powered resume builder application with a modern full-stack architecture, featuring a Next.js web app, browser extension, and FastAPI backend with Domain-Driven Design (DDD).
+An AI-powered CV builder application with a modern full-stack architecture, featuring a Next.js web app, browser extension, and FastAPI backend with Domain-Driven Design (DDD).
 
 ## Architecture
 
@@ -13,9 +13,9 @@ This is a monorepo containing:
 
 ## Features
 
-- 🤖 **AI-Powered Resume Generation** - Uses LangChain and OpenAI for intelligent content creation
+- 🤖 **AI-Powered CV Generation** - Uses LangChain and OpenAI for intelligent content creation
 - 👤 **User Profile Management** - Comprehensive profile setup with education, experience, and skills
-- 📄 **Resume Templates** - Multiple professional templates with gallery browsing
+- 📄 **CV Templates** - Multiple professional templates with gallery browsing
 - 🌐 **Browser Extension** - Job analysis and quick application features
 - 🔐 **Authentication** - Secure JWT-based auth with NextAuth.js
 - 📱 **Responsive Design** - Modern UI with shadcn/ui components
@@ -33,7 +33,7 @@ This is a monorepo containing:
 
 ```bash
 git clone <repository-url>
-cd agentic-applications
+cd agent-cv
 
 # Install all dependencies
 pnpm install
@@ -103,7 +103,7 @@ Access the applications:
 ### Project Structure
 
 ```text
-agentic-applications/
+agent-cv/
 ├── apps/
 │   ├── web-app/           # Next.js web application
 │   │   ├── src/app/       # App router pages
@@ -215,8 +215,8 @@ pnpm type-check
 
 ```bash
 cd backend
-docker build -t agentic-resume-backend .
-docker run -p 8000:8000 agentic-resume-backend
+docker build -t agent-cv-backend .
+docker run -p 8000:8000 agent-cv-backend
 ```
 
 ### Browser Extension

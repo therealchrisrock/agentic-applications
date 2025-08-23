@@ -52,10 +52,10 @@ export default function ResumeBuilderPage() {
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                 <span className="text-primary-foreground font-bold text-sm">AI</span>
               </div>
-              <span className="text-xl font-bold text-foreground">ResumeGen</span>
+              <span className="text-xl font-bold text-foreground">Agent CV</span>
             </Link>
             <span className="text-muted-foreground">/</span>
-            <span className="text-foreground">Resume Builder</span>
+            <span className="text-foreground">CV Builder</span>
           </div>
           <div className="flex items-center space-x-3">
             <Sheet open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
@@ -67,7 +67,7 @@ export default function ResumeBuilderPage() {
               </SheetTrigger>
               <SheetContent side="right" className="w-80 bg-card border-border">
                 <SheetHeader>
-                  <SheetTitle className="text-foreground">Resume Settings</SheetTitle>
+                  <SheetTitle className="text-foreground">CV Settings</SheetTitle>
                 </SheetHeader>
                 <ScrollArea className="h-full mt-6">
                   <div className="space-y-6">
@@ -162,7 +162,7 @@ export default function ResumeBuilderPage() {
           className="bg-white border border-border rounded-lg shadow-lg p-8 min-h-[800px] relative"
           onKeyDown={handleKeyDown}
         >
-          {/* Editable Resume Content */}
+          {/* Editable CV Content */}
           <div className="space-y-6">
             {/* Personal Info - Editable */}
             <div className="text-center border-b border-gray-200 pb-6 group hover:bg-gray-50/50 rounded-lg p-4 -m-4 transition-colors">

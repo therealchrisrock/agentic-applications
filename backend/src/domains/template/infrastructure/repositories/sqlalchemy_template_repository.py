@@ -76,27 +76,54 @@ class SqlAlchemyTemplateRepository(TemplateRepository):
         
         return [self._model_to_domain(model) for model in template_models]
 
-    async def search(
+    async def get_all_public(self) -> List[Template]:
+        """Get all public templates."""
+        stmt = (
+            select(TemplateModel)
+            .where(
+                and_(
+                    TemplateModel.isPublic == True,
+                    TemplateModel.isActive == True
+                )
+            )
+            .order_by(desc(TemplateModel.usageCount))
+        )
+        
+        result = await self._session.execute(stmt)
+        template_models = result.scalars().all()
+        
+        return [self._model_to_domain(model) for model in template_models]
+
+    async def search_templates(
         self,
-        query: str,
+        query: Optional[str] = None,
         category: Optional[str] = None,
+        is_public: bool = True,
         limit: int = 50,
         offset: int = 0
     ) -> List[Template]:
-        """Search templates by name and description."""
-        stmt = select(TemplateModel).where(
-            and_(
-                TemplateModel.isPublic == True,
-                TemplateModel.isActive == True,
+        """Search templates with filters."""
+        stmt = select(TemplateModel)
+        
+        # Build filters
+        filters = []
+        if is_public:
+            filters.append(TemplateModel.isPublic == True)
+            filters.append(TemplateModel.isActive == True)
+        
+        if query:
+            filters.append(
                 or_(
                     TemplateModel.name.ilike(f"%{query}%"),
                     TemplateModel.description.ilike(f"%{query}%")
                 )
             )
-        )
         
         if category:
-            stmt = stmt.where(TemplateModel.category == category)
+            filters.append(TemplateModel.category == category)
+        
+        if filters:
+            stmt = stmt.where(and_(*filters))
         
         stmt = stmt.order_by(desc(TemplateModel.usageCount))
         stmt = stmt.offset(offset).limit(limit)
@@ -106,8 +133,8 @@ class SqlAlchemyTemplateRepository(TemplateRepository):
         
         return [self._model_to_domain(model) for model in template_models]
 
-    async def get_popular(self, limit: int = 10) -> List[Template]:
-        """Get most popular templates."""
+    async def get_popular_templates(self, limit: int = 10) -> List[Template]:
+        """Get most popular templates by usage count."""
         stmt = (
             select(TemplateModel)
             .where(
@@ -125,6 +152,27 @@ class SqlAlchemyTemplateRepository(TemplateRepository):
         
         return [self._model_to_domain(model) for model in template_models]
 
+    # Alias methods for backward compatibility
+    async def search(
+        self,
+        query: str,
+        category: Optional[str] = None,
+        limit: int = 50,
+        offset: int = 0
+    ) -> List[Template]:
+        """Search templates by name and description (alias for search_templates)."""
+        return await self.search_templates(
+            query=query,
+            category=category,
+            is_public=True,
+            limit=limit,
+            offset=offset
+        )
+
+    async def get_popular(self, limit: int = 10) -> List[Template]:
+        """Get most popular templates (alias for get_popular_templates)."""
+        return await self.get_popular_templates(limit=limit)
+
     async def save(self, template: Template) -> None:
         """Save template to database."""
         existing_stmt = select(TemplateModel).where(TemplateModel.id == template.id)
@@ -141,7 +189,7 @@ class SqlAlchemyTemplateRepository(TemplateRepository):
         
         await self._session.commit()
 
-    async def delete(self, template_id: str) -> bool:
+    async def delete(self, template_id: str) -> None:
         """Delete template by ID."""
         stmt = select(TemplateModel).where(TemplateModel.id == template_id)
         result = await self._session.execute(stmt)
@@ -150,9 +198,6 @@ class SqlAlchemyTemplateRepository(TemplateRepository):
         if template_model:
             await self._session.delete(template_model)
             await self._session.commit()
-            return True
-        
-        return False
 
     async def exists(self, template_id: str) -> bool:
         """Check if template exists."""

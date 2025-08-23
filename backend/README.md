@@ -1,13 +1,13 @@
-# Agentic Resume Builder - Backend
+# Agent CV - Backend
 
-An AI-powered resume builder backend built with FastAPI, featuring Domain-Driven Design (DDD) and CQRS architecture patterns. This application provides intelligent resume generation, job matching, and personalization services using modern Python technologies.
+An AI-powered CV builder backend built with FastAPI, featuring Domain-Driven Design (DDD) and CQRS architecture patterns. This application provides intelligent CV generation, job matching, and personalization services using modern Python technologies.
 
 ## 🏗️ Architecture Overview
 
 This backend follows **Domain-Driven Design (DDD)** principles with **Command Query Responsibility Segregation (CQRS)** patterns, organized into three bounded contexts:
 
 - **👤 User Domain**: User management, authentication, and profile handling
-- **📄 Resume Domain**: Resume creation, templates, AI generation, and content management  
+- **📄 CV Domain**: CV creation, templates, AI generation, and content management  
 - **💼 Job Domain**: Job applications, matching algorithms, and career analysis
 
 ### Core Technologies
@@ -40,7 +40,7 @@ uv sync --group dev  # Creates virtual environment and installs all dependencies
 Create a `.env` file in the backend directory:
 ```bash
 # Database
-DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/agentic_resume
+DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/agent_cv
 DATABASE_ECHO=false
 
 # Authentication (generate a secure secret key)
@@ -273,7 +273,7 @@ uv run alembic history
 
 The backend integrates with several AI services for intelligent resume features:
 
-- **OpenAI GPT Models**: Resume content generation and optimization
+- **OpenAI GPT Models**: CV content generation and optimization
 - **LangChain**: AI workflow orchestration and prompt management
 - **Custom AI Agents**: Job matching, skills analysis, and career recommendations
 
@@ -296,7 +296,7 @@ When the server is running, comprehensive API documentation is available:
 ### API Structure
 - `GET /health` - Health check endpoint
 - `POST /api/v1/auth/` - Authentication endpoints
-- `GET|POST /api/v1/resumes/` - Resume management
+- `GET|POST /api/v1/resumes/` - CV management
 - `GET|POST /api/v1/jobs/` - Job application management
 - `POST /api/v1/ai/` - AI-powered services (generation, analysis, personalization)
 
@@ -331,10 +331,10 @@ A Dockerfile is included for containerized deployment:
 
 ```bash
 # Build the image
-docker build -t agentic-resume-backend .
+docker build -t agent-cv-backend .
 
 # Run the container
-docker run -p 8000:8000 --env-file .env agentic-resume-backend
+docker run -p 8000:8000 --env-file .env agent-cv-backend
 ```
 
 ## 🤝 Contributing

@@ -20,6 +20,12 @@ def get_template_repository(session: AsyncSession = Depends(get_database_session
     return SqlAlchemyTemplateRepository(session)
 
 
+@router.get("/categories", response_model=List[str])
+async def get_template_categories():
+    """Get all available template categories."""
+    return ["tech", "business", "creative", "academic"]
+
+
 @router.get("/", response_model=List[ResumeTemplateResponse])
 async def get_templates(
     category: Optional[str] = Query(None, description="Filter by category"),
@@ -370,3 +376,79 @@ async def use_template(
     await repository.increment_usage_count(template_id)
     
     return {"success": True, "message": "Template usage count updated"}
+
+
+@router.post("/{template_id}/preview", response_model=dict)
+async def generate_template_preview(
+    template_id: str,
+    repository: SqlAlchemyTemplateRepository = Depends(get_template_repository)
+):
+    """Generate a preview of the template with sample data."""
+    template = await repository.get_by_id(template_id)
+    
+    if not template:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Template not found"
+        )
+    
+    # Generate sample preview data
+    preview_data = {
+        "template_id": template.id,
+        "template_name": template.name,
+        "preview": {
+            "header": {
+                "name": "John Doe",
+                "title": "Senior Software Engineer",
+                "email": "john.doe@example.com",
+                "phone": "(555) 123-4567",
+                "location": "San Francisco, CA"
+            },
+            "summary": "Experienced software engineer with 8+ years developing scalable web applications.",
+            "experience": [
+                {
+                    "company": "Tech Corp",
+                    "position": "Senior Software Engineer",
+                    "dates": "2020 - Present",
+                    "highlights": [
+                        "Led development of microservices architecture",
+                        "Mentored team of 5 junior developers"
+                    ]
+                }
+            ],
+            "skills": [
+                "Python", "JavaScript", "React", "Node.js", "AWS", "Docker"
+            ],
+            "education": [
+                {
+                    "degree": "BS Computer Science",
+                    "school": "University of California",
+                    "year": "2015"
+                }
+            ]
+        },
+        "rendered_blocks": []
+    }
+    
+    # Render blocks with sample data
+    for block in template.blocks:
+        rendered_block = {
+            "id": block.id,
+            "type": block.type,
+            "content": block.content,
+            "styles": block.styles.to_dict()
+        }
+        
+        # Replace placeholders with sample data
+        if isinstance(block.content, str) and "{{" in block.content:
+            rendered_content = block.content
+            rendered_content = rendered_content.replace("{{personal_info.full_name}}", "John Doe")
+            rendered_content = rendered_content.replace("{{personal_info.email}}", "john.doe@example.com")
+            rendered_content = rendered_content.replace("{{personal_info.phone}}", "(555) 123-4567")
+            rendered_content = rendered_content.replace("{{personal_info.location}}", "San Francisco, CA")
+            rendered_content = rendered_content.replace("{{personal_info.summary}}", preview_data["preview"]["summary"])
+            rendered_block["content"] = rendered_content
+        
+        preview_data["rendered_blocks"].append(rendered_block)
+    
+    return preview_data

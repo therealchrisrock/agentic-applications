@@ -137,7 +137,7 @@ export function AuthManager({ onAuthChange }: { onAuthChange: (authState: AuthSt
 
     try {
       // Open the web app's Discord OAuth flow in a new tab
-      const authUrl = 'http://localhost:3000/api/auth/signin?provider=discord';
+      const authUrl = 'http://localhost:3001/api/auth/signin?provider=discord';
       const tab = await chrome.tabs.create({ url: authUrl });
 
       // Listen for messages from the web app

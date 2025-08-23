@@ -1,4 +1,4 @@
-// Shared types for the AI Resume Generator application
+// Shared types for the Agent CV application
 
 export interface User {
   id: string

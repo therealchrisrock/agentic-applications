@@ -69,7 +69,7 @@ export default function TemplatesPage() {
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                 <span className="text-primary-foreground font-bold text-sm">AI</span>
               </div>
-              <span className="text-xl font-bold text-foreground">ResumeGen</span>
+              <span className="text-xl font-bold text-foreground">Agent CV</span>
             </Link>
             <span className="text-muted-foreground">/</span>
             <span className="text-foreground">Templates</span>
@@ -98,7 +98,7 @@ export default function TemplatesPage() {
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-foreground mb-4">Choose Your Perfect Template</h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-            Professional, ATS-friendly resume templates designed to help you stand out in your job search
+            Professional, ATS-friendly CV templates designed to help you stand out in your job search
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
             <Input 
@@ -232,9 +232,9 @@ export default function TemplatesPage() {
 
         {/* CTA Section */}
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-foreground mb-4">Ready to Build Your Resume?</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-4">Ready to Build Your CV?</h2>
           <p className="text-muted-foreground mb-6">
-            Choose a template and let our AI help you create a resume that gets results
+            Choose a template and let our AI help you create a CV that gets results
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/builder">

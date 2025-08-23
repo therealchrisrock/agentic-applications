@@ -10,6 +10,6 @@ export default defineConfig({
   },
   manifest: {
     permissions: ['sidePanel', 'storage', 'tabs'],
-    host_permissions: ['http://localhost:3000/*', 'http://localhost:8000/*'],
+    host_permissions: ['http://localhost:3001/*', 'http://localhost:8000/*'],
   },
 });

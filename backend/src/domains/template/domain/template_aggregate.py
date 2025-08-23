@@ -96,6 +96,12 @@ class GlobalStyles:
 class ResumeTemplate(BaseAggregateRoot):
     """Resume Template Aggregate Root"""
     
+    @staticmethod
+    def _generate_id() -> str:
+        """Generate a unique template ID"""
+        import uuid
+        return f"template_{uuid.uuid4().hex[:12]}"
+    
     def __init__(
         self,
         id: str,

@@ -1,12 +1,12 @@
-# AI Resume Generator Extension
+# Agent CV Extension
 
-A Chrome extension built with WXT and React that helps users analyze job postings and generate personalized resumes. The extension uses a sidepanel interface for enhanced user experience and seamless communication with background services.
+A Chrome extension built with WXT and React that helps users analyze job postings and generate personalized CVs. The extension uses a sidepanel interface for enhanced user experience and seamless communication with background services.
 
 ## Features
 
 - **Sidepanel Interface**: Modern sidepanel UI that provides more space and better UX compared to traditional popups
 - **Job Analysis**: Analyze job postings to extract key requirements and skills
-- **Quick Apply**: Streamlined application process with pre-filled resume data
+- **Quick Apply**: Streamlined application process with pre-filled CV data
 - **Real-time Communication**: Uses webext-bridge for seamless messaging between sidepanel and background scripts
 - **Status Updates**: Live status feedback during operations
 

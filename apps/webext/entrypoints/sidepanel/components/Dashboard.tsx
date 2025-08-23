@@ -14,7 +14,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
             <div className="w-6 h-6 bg-primary rounded-md flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-xs">AI</span>
             </div>
-            <span className="text-sm font-semibold text-foreground">ResumeGen</span>
+            <span className="text-sm font-semibold text-foreground">Agent CV</span>
           </div>
           <div className="w-6 h-6 bg-accent/10 rounded-full flex items-center justify-center">
             <span className="text-accent text-xs">JD</span>
@@ -58,7 +58,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-foreground font-medium">Software Engineer Resume</span>
+              <span className="text-xs text-foreground font-medium">Software Engineer CV</span>
               <Badge>Updated</Badge>
             </div>
             <div className="space-y-1">
@@ -95,7 +95,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
             </div>
             <div className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-muted-foreground rounded-full"></div>
-              <span className="text-xs text-muted-foreground">Updated resume keywords</span>
+              <span className="text-xs text-muted-foreground">Updated CV keywords</span>
             </div>
           </CardContent>
         </Card>

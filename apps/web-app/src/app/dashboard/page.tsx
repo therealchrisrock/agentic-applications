@@ -88,7 +88,7 @@ export default function DashboardPage() {
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-sm">AI</span>
             </div>
-            <span className="text-xl font-bold text-foreground">ResumeGen</span>
+            <span className="text-xl font-bold text-foreground">Agent CV</span>
           </div>
           <div className="flex items-center space-x-4">
             <Link href="/templates">
@@ -115,7 +115,7 @@ export default function DashboardPage() {
           <h1 className="text-3xl font-bold text-foreground mb-2">
             Welcome back{userName !== "there" ? `, ${userName}!` : "!"}
           </h1>
-          <p className="text-muted-foreground">Here&apos;s your resume building progress and job search insights.</p>
+          <p className="text-muted-foreground">Here&apos;s your CV building progress and job search insights.</p>
         </div>
 
         {/* Stats Cards */}
@@ -131,12 +131,12 @@ export default function DashboardPage() {
             <>
               <Card>
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium text-muted-foreground">Total Resumes</CardTitle>
+                  <CardTitle className="text-sm font-medium text-muted-foreground">Total CVs</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold text-foreground">{totalResumes}</div>
                   <p className="text-xs text-accent">
-                    {resumesThisWeek > 0 ? `+${resumesThisWeek} this week` : "No new resumes this week"}
+                    {resumesThisWeek > 0 ? `+${resumesThisWeek} this week` : "No new CVs this week"}
                   </p>
                 </CardContent>
               </Card>
@@ -186,10 +186,10 @@ export default function DashboardPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-primary" />
-                  AI Resume Suggestions
+                  AI CV Suggestions
                 </CardTitle>
                 <CardDescription>
-                  Personalized recommendations to improve your resume
+                  Personalized recommendations to improve your CV
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -227,7 +227,7 @@ export default function DashboardPage() {
                       <div>
                         <h4 className="font-medium text-foreground">Great job!</h4>
                         <p className="text-sm text-muted-foreground mt-1">
-                          Your profile looks good. Create your first resume to get personalized suggestions.
+                          Your profile looks good. Create your first CV to get personalized suggestions.
                         </p>
                       </div>
                     </div>
@@ -244,7 +244,7 @@ export default function DashboardPage() {
                   Recent Activity
                 </CardTitle>
                 <CardDescription>
-                  Your latest resume and application updates
+                  Your latest CV and application updates
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -273,7 +273,7 @@ export default function DashboardPage() {
                     <Clock className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                     <p className="text-muted-foreground">No recent activity</p>
                     <p className="text-sm text-muted-foreground">
-                      Start building your resume to see activity here
+                      Start building your CV to see activity here
                     </p>
                   </div>
                 )}
@@ -291,7 +291,7 @@ export default function DashboardPage() {
               <CardContent className="space-y-3">
                 <Link href="/builder">
                   <Button className="w-full">
-                    Create New Resume
+                    Create New CV
                   </Button>
                 </Link>
                 <Link href="/templates">

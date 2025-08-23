@@ -3,7 +3,7 @@
 @config "../../tailwind.config.js";
 
 @theme {
-  /* Green theme colors for AI resume generator */
+  /* Green theme colors for Agent CV */
   --color-background: oklch(1 0 0); /* #ffffff */
   --color-foreground: oklch(0.25 0.01 264); /* #374151 */
   --color-card: oklch(0.98 0.02 142); /* #f0fdf4 */

@@ -33,7 +33,7 @@ export default async function Home() {
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                 <span className="text-primary-foreground font-bold text-sm">AI</span>
               </div>
-              <span className="text-xl font-bold text-foreground">ResumeGen</span>
+              <span className="text-xl font-bold text-foreground">Agent CV</span>
             </div>
             <div className="flex items-center space-x-4">
               {/* Navigation for both logged in and logged out users */}
@@ -81,13 +81,13 @@ export default async function Home() {
         <section className="container mx-auto px-4 py-16 text-center">
           <Badge className="mb-4">
             <Sparkles className="w-3 h-3 mr-1" />
-            AI-Powered Resume Builder
+            AI-Powered CV Builder
           </Badge>
           <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
-            Build Resumes That Get You <span className="text-primary">Hired</span>
+            Build CVs That Get You <span className="text-primary">Hired</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Create professional, ATS-friendly resumes in minutes with our AI-powered platform. Stand out from the crowd
+            Create professional, ATS-friendly CVs in minutes with our AI-powered platform. Stand out from the crowd
             with personalized content and modern templates.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -124,9 +124,9 @@ export default async function Home() {
         {/* Features Section */}
         <section className="container mx-auto px-4 py-16">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">Why Choose AI ResumeGen?</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-4">Why Choose Agent CV?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Our platform combines cutting-edge AI with professional design to help you create resumes that stand out in
+              Our platform combines cutting-edge AI with professional design to help you create CVs that stand out in
               today&apos;s competitive job market.
             </p>
           </div>
@@ -154,7 +154,7 @@ export default async function Home() {
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Ensure your resume passes Applicant Tracking Systems with our ATS-friendly templates and keyword
+                  Ensure your CV passes Applicant Tracking Systems with our ATS-friendly templates and keyword
                   optimization features.
                 </CardDescription>
               </CardContent>
@@ -168,7 +168,7 @@ export default async function Home() {
               </CardHeader>
               <CardContent>
                 <CardDescription>
-                  Build professional resumes in minutes, not hours. Our intuitive interface makes resume creation fast and
+                  Build professional CVs in minutes, not hours. Our intuitive interface makes CV creation fast and
                   effortless.
                 </CardDescription>
               </CardContent>
@@ -180,9 +180,9 @@ export default async function Home() {
         <section className="container mx-auto px-4 py-16">
           <Card className="text-center p-8">
             <CardHeader>
-              <CardTitle className="text-3xl">Ready to Build Your Perfect Resume?</CardTitle>
+              <CardTitle className="text-3xl">Ready to Build Your Perfect CV?</CardTitle>
               <CardDescription className="text-lg">
-                Join thousands of job seekers who have landed their dream jobs with AI ResumeGen.
+                Join thousands of job seekers who have landed their dream jobs with Agent CV.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -235,13 +235,13 @@ export default async function Home() {
                 <div className="w-6 h-6 bg-primary rounded flex items-center justify-center">
                   <span className="text-primary-foreground font-bold text-xs">AI</span>
                 </div>
-                <span className="font-bold text-foreground">ResumeGen</span>
+                <span className="font-bold text-foreground">Agent CV</span>
               </div>
               <div className="flex items-center space-x-6 text-sm text-muted-foreground">
                 <Link href="/about" className="hover:text-foreground">About</Link>
                 <Link href="/pricing" className="hover:text-foreground">Pricing</Link>
                 <Link href="/templates" className="hover:text-foreground">Templates</Link>
-                <span>© 2024 ResumeGen</span>
+                <span>© 2024 Agent CV</span>
               </div>
             </div>
           </div>
